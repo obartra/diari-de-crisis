@@ -1,6 +1,12 @@
-# Diari d'absències
+<p align="center"><img src="public/icon-192.png" width="96" height="96" alt="La icona de l'aplicació: una llibreta de color violeta amb una etiqueta"></p>
 
-**Un diari per apuntar les absències de l'epilèpsia i tot el que les envolta, fet per a qui no vol aprendre a fer servir una aplicació.**
+<h1 align="center">Diari d'absències</h1>
+
+<p align="center">
+  Un diari per apuntar les absències de l'epilèpsia i tot el que les envolta,<br>
+  fet per a qui no vol aprendre a fer servir una aplicació.<br>
+  <a href="https://diari-crisis.netlify.app"><b>diari-crisis.netlify.app</b></a>
+</p>
 
 L'aplicació en diu «absències», que és com en parlen moltes famílies. Hi caben totes les crisis, lleus o fortes.
 
@@ -107,6 +113,7 @@ L'aspecte es diu «La llibreta». El botó de l'absència és un segell de goma 
 
 ## Vols fer-lo servir?
 
+- Per provar-lo, obre [diari-crisis.netlify.app](https://diari-crisis.netlify.app) al telèfon. Sense enllaç personal tot queda en aquell telèfon i no es puja res.
 - Si coneixes qui manté aquest servei, demana-li una invitació per crear un diari nou.
 - Si vols muntar-ne una còpia teva, la [documentació tècnica](README.md), en anglès, explica com funciona i com es desplega.
 
@@ -116,4 +123,4 @@ Aquesta aplicació no és un producte sanitari i no substitueix el consell del n
 
 ## Llicència
 
-El codi té llicència MIT. Les tipografies tenen la seva pròpia llicència, i el text és al costat dels fitxers.
+El codi té [llicència MIT](LICENSE). Les tipografies tenen la seva: [Atkinson Hyperlegible Next](public/fonts/LICENSE-atkinson-hyperlegible-next.txt) i [Besley](public/fonts/LICENSE-besley.txt), totes dues amb la SIL Open Font License 1.1.
