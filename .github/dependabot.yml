@@ -1,22 +1,13 @@
-# One grouped pull request a month per kind of dependency. Security fixes come
-# separately and straight away when Dependabot security updates are turned on.
+# The app and the server have no dependencies, so there is nothing to update
+# there. What is left is the three GitHub-made actions the checks use, looked
+# at once a week. The browser used by the tests stays at its pinned version:
+# it is never shipped, and Dependabot alerts still cover it.
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: monthly
-    groups:
-      npm:
-        patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
     groups:
       actions:
         patterns: ['*']
-  - package-ecosystem: pip
-    directory: /test/e2e
-    schedule:
-      interval: monthly

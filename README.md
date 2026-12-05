@@ -98,9 +98,10 @@ Limits worth knowing:
 
 What keeps the surface small:
 
-- **No third-party code in the app.** No framework, no CDN, no analytics; the
-  fonts are served from the site. The server has one dependency, Netlify's own
-  storage library, pinned to an exact version.
+- **No third-party code, in the app or on the server.** No framework, no CDN,
+  no analytics; the fonts are served from the site. The server has no
+  dependencies either: it speaks to Netlify's blob storage directly, in
+  `netlify/lib/blobs.mts`, with the same requests Netlify's own library sends.
 - **A strict content security policy.** Nothing loads unless it is listed, and
   everything listed is this site only: no inline script or style, no `eval`, no
   frames in either direction.
@@ -135,8 +136,9 @@ public/
   sw.js                 offline cache for the app shell
 netlify/lib/
   diary.mts             the whole server: GET and PUT /api/d/:id, compare-and-swap, rolling backups
+  blobs.mts             the few calls it makes to Netlify's blob storage, by hand
 netlify/functions/
-  diary.mts             hands that code Netlify's blob store and the invitation
+  diary.mts             hands that code the storage context and the invitation
 scripts/diari.mjs       create, read and merge into diaries from a terminal
 design/                 the reference designs: artboards as delivered, and each one rendered to an image
 test/                   merge and crypto tests, and a two-phone end-to-end suite
