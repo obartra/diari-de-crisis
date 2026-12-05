@@ -321,7 +321,6 @@ const I = {
   tabPat: '<path d="M3.5 20.5h17"></path><path class="is-thick" d="M7 16.5v-4M12 16.5v-10M17 16.5v-7"></path>',
   tabSet: '<path d="M10.3 4.9l.4-2.4h2.6l.4 2.4 2.1.9 2-1.4 1.8 1.8-1.4 2 .9 2.1 2.4.4v2.6l-2.4.4-.9 2.1 1.4 2-1.8 1.8-2-1.4-2.1.9-.4 2.4h-2.6l-.4-2.4-2.1-.9-2 1.4-1.8-1.8 1.4-2-.9-2.1-2.4-.4v-2.6l2.4-.4.9-2.1-1.4-2 1.8-1.8 2 1.4z"></path><circle cx="12" cy="12" r="3"></circle>',
   // Not in the artboards; drawn to the same grid and weight.
-  full: '<rect x="4" y="4.5" width="16" height="15" rx="2"></rect><path class="is-thick" d="M5.7 17.3h12.6"></path>',
   info: '<circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><path class="is-thick" d="M12 7.6v.1"></path>',
   copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"></path>',
 };
@@ -627,7 +626,7 @@ function render(top) {
   elDone.hidden = !isDay;
   if (isDay) {
     elDone.className = 'completion' + (miss ? '' : ' is-complete');
-    elDone.innerHTML = icon(miss ? I.part : I.full) + '<span>' + h(miss === 0 ? t('complete') : miss === 1 ? t('missing1') : t('missingN', { n: miss })) + '</span>';
+    elDone.innerHTML = icon(miss ? I.part : I.check) + '<span>' + h(miss === 0 ? t('complete') : miss === 1 ? t('missing1') : t('missingN', { n: miss })) + '</span>';
   }
   elTabs.innerHTML = [['day', 'tabDay', I.tabDay], ['hist', 'tabHist', I.tabHist], ['pat', 'tabPat', I.tabPat], ['set', 'tabSet', I.tabSet]].map(([id, k, ic]) =>
     '<button type="button" class="tab" data-act="tab" data-tab="' + id + '"' + (ui.tab === id ? ' aria-current="page"' : '') + '>' + icon(ic) + '<span>' + h(t(k)) + '</span></button>').join('');

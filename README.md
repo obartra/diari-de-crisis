@@ -14,6 +14,8 @@ The look is the "La llibreta" design system (tokens and components in
 `public/llibreta.css`). The app's markup uses its class names directly, so a
 new version of that file can be dropped in. In it, the stamp colour means a
 seizure and nothing else, and the three tones belong to medication answers.
+The designs themselves, and where the app departs from them, are in
+[`design/`](design/README.md).
 
 ## How privacy works
 
@@ -87,6 +89,7 @@ public/
 netlify/functions/
   diary.mts             GET and PUT /api/d/:id, compare-and-swap, rolling backups
 scripts/diari.mjs       create, read and merge into diaries from a terminal
+design/                 the reference designs: artboards as delivered, and each one rendered to an image
 test/                   merge and crypto tests, and a two-phone end-to-end suite
 ```
 

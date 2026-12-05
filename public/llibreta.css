@@ -1381,6 +1381,103 @@
 }
 
 /* --------------------------------------------------------------------------
+   Spec sheet only. Layout for the components artboard; not part of the app.
+   -------------------------------------------------------------------------- */
+
+.spec {
+  gap: var(--sp-8);
+  padding: 40px;
+}
+
+.spec__title {
+  font: var(--fw-bold) var(--fs-display) / 1.12 var(--font-display);
+}
+
+.spec__lede {
+  margin-top: var(--sp-2);
+  color: var(--c-ink-soft);
+}
+
+.spec__tokens {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+
+.swatch {
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-label);
+  line-height: 1.25;
+}
+
+.swatch__chip {
+  height: 56px;
+  border: var(--bw-hair) solid var(--c-outline);
+  border-radius: var(--r-sm);
+}
+
+.spec__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 358px);
+  align-items: start;
+  justify-content: space-between;
+}
+
+.spec__col {
+  display: grid;
+  gap: var(--sp-7);
+}
+
+.spec__label {
+  margin-bottom: var(--sp-2);
+  color: var(--c-ink-soft);
+  font: var(--fw-bold) var(--fs-label) / var(--lh-snug) var(--font-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.spec__states {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5) var(--sp-2);
+}
+
+.spec__state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-label);
+  line-height: 1.2;
+}
+
+.spec__state .day {
+  flex: none;
+  width: var(--tap);
+}
+
+.spec__item .field,
+.spec__item .notice {
+  margin-top: 0;
+}
+
+.spec__item .stamp {
+  width: 100%;
+  margin: 0;
+}
+
+.spec__item .entries {
+  margin: 0;
+}
+
+.spec__sheet {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  background: var(--c-scrim);
+}
+
+/* --------------------------------------------------------------------------
    Motion. Three small moves, each tied to something he just did.
    -------------------------------------------------------------------------- */
 
