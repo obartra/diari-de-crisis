@@ -6,39 +6,32 @@ try { localStorage.setItem('nl-hud:public:v1', 'hidden'); localStorage.setItem('
 
 /* ---------- Text ---------- */
 const S = {
-  tabDay: 'Avui', tabHist: 'Historial', tabPat: 'Patrons', tabSet: 'Ajustos',
-  prevDay: 'Dia anterior', nextDay: 'Dia següent',
+  tabDay: 'Avui', tabHist: 'Historial', tabPat: 'Patrons', tabSet: 'Medicació',
   szBtn1: 'He tingut', szBtn2: 'una absència', stampHint: "S'apunta a les", szBtnPast: "Afegeix una absència d'aquest dia",
   nightBtn: 'Aquesta nit, mentre dormia', nightShort: 'nit',
-  entriesToday: "Absències d'avui", entriesDay: "Absències d'aquest dia", weekLabel: 'Aquesta setmana', calLabel: 'Calendari',
-  aFull: 'tot apuntat', aPart: 'apuntat a mitges', aNone: 'sense apuntar', aNotYet: 'encara no ha arribat',
+  entriesToday: "Absències d'avui", entriesDay: "Absències d'aquest dia", weekLabel: 'Últims set dies', calLabel: 'Calendari', calHelp: 'Toca un dia per obrir-lo.',
+  aFull: 'dia apuntat', aNone: 'dia sense apuntar', aNotYet: 'encara no ha arribat',
   lastToday: 'Última absència: avui', lastYesterday: 'Última absència: ahir', lastN: 'Última absència: fa {n} dies',
   noSz: 'Encara no hi ha cap absència apuntada',
   edit: 'Canvia',
   medUnnamed: 'Medicament',
-  dayTitle: 'Com ha anat el dia', normalBtn: 'Dia normal',
-  bed: 'A quina hora vaig anar a dormir', bed21: 'Abans de les 10', bed22: 'Les 10', bed23: 'Les 11', bed24: 'Les 12', bed25: 'La 1', bed26: 'Més tard',
-  wake: "A quina hora m'he llevat", wake5: 'Abans de les 6', wake6: 'Les 6', wake7: 'Les 7', wake8: 'Les 8', wake9: 'Les 9', wake10: 'Més tard',
-  day: 'El dia ha estat', d1: 'Tranquil', d2: 'Normal', d3: 'Molt mogut',
-  alcohol: 'Alcohol (copes)', none: 'Gens', more3: '3 o més', coffee: 'Cafès',
-  events: "Ha passat res d'això?", f_argue: 'Discussió o disgust', f_news: 'Mala notícia', f_routine: 'Canvi de rutina o viatge',
-  flags: 'Alguna cosa més?', f_dose: 'Presa saltada', f_meal: 'Àpat saltat', f_ill: 'Malalt o amb febre', f_stomach: 'Vòmits o diarrea', f_heat: 'Molta calor', f_newmed: 'Medicament nou',
-  note: 'Nota (opcional)', complete: 'Dia complet', missing1: 'Falta 1 resposta', missingN: 'Falten {n} respostes',
+  dayTitle: 'Com ha anat el dia', normalBtn: 'Dia normal', dayOr: 'O toca el que hagi passat:',
+  gNight: 'La nit passada', f_late: 'A dormir tard', f_early: "Llevat molt d'hora", f_badnight: 'Mala nit',
+  gDay: 'Durant el dia', f_dose: 'Presa saltada', f_meal: 'Àpat saltat', f_alcohol: "2 copes o més d'alcohol", f_upset: 'Discussió, disgust o mala notícia', f_busy: 'Dia molt mogut', f_routine: 'Canvi de rutina o viatge',
+  gHealth: 'Salut', f_ill: 'Malalt: febre, vòmits o diarrea', f_newmed: 'Medicament nou',
+  note: 'Nota (opcional)',
   szTitle: 'Absència', szSaved: 'Apuntada: {when}', szNoTime: '{day}, sense hora', szNight: '{day}, de nit',
   how: 'Com ho sé', how_self: "Me n'he adonat jo", how_told: "M'ho han dit", how_unsure: "No n'estic segur", hows_told: "m'ho han dit", hows_unsure: 'poc segura',
-  when: 'Quan ha estat', ago0: 'Ara mateix', ago15: 'Fa 15 min', ago30: 'Fa 30 min', ago60: 'Fa 1 hora', dayLbl: 'Dia', timeLbl: 'Hora',
-  type: 'Com ha estat', ty_strong: 'Forta, amb convulsions o caiguda', ty_mild: 'Lleu, uns moments de desconnexió', ty_aura: "Només l'avís", ty_unknown: 'No ho sé',
-  tys_strong: 'Forta', tys_mild: 'Lleu', tys_aura: "Només l'avís",
-  dur: 'Quant ha durat', du_1: "Menys d'1 min", du_2: '1 a 2 min', du_5: '2 a 5 min', du_more: 'Més de 5 min', du_unknown: 'No ho sé',
+  when: 'Quan ha estat', dayLbl: 'Dia', timeLbl: 'Hora',
+  szFacts: "Ha passat res d'això?", sf_fall: 'Caiguda o convulsions', sf_long: 'Ha durat més de 5 minuts', sfs_fall: 'amb caiguda o convulsions', sfs_long: 'més de 5 minuts',
   emergency: 'Si hi ha convulsions durant més de 5 minuts, és una urgència. Truqueu al 112.',
-  st: 'Com estava', st_awake: 'Despert', st_asleep: 'Dormint', st_waking: 'Acabat de llevar',
-  aura: 'Hi ha hagut avís abans?', yes: 'Sí', no: 'No',
+  st: 'Com estava', st_awake: 'Despert', st_asleep: 'Dormint', st_waking: 'Acabat de llevar', sts_asleep: 'dormint', sts_waking: 'acabat de llevar',
   done: 'Fet', del: 'Esborra aquesta absència', delSure: 'Segur? Torna a tocar per esborrar-la', oops: 'No era una absència, esborra-la',
-  addPast: 'Afegeix una absència passada', changes: 'Canvis de medicació', addChange: 'Apunta un canvi de medicació',
+  changes: 'Canvis de medicació',
   chgTitle: 'Canvi de medicació', chgWhat: 'Què ha canviat', chgPh: 'Per exemple: Keppra de 500 a 750 mg',
-  save: 'Desa', cancel: 'Torna sense desar', delChange: 'Esborra aquest canvi', noChanges: 'Cap canvi apuntat.',
+  save: 'Desa', cancel: 'Torna sense desar', delChange: 'Esborra aquest canvi',
   allSz: 'Totes les absències', noSzList: "Encara no n'hi ha cap.",
-  legSz: 'Dia amb absència', legDoubt: 'Absència poc segura', legFull: 'Tot apuntat', legPart: 'A mitges', legNone: 'Sense apuntar', legToday: 'Avui', prevMonth: 'Mes anterior', nextMonth: 'Mes següent',
+  legSz: 'Dia amb absència', legDoubt: 'Absència poc segura', legFull: 'Dia apuntat', legToday: 'Avui', prevMonth: 'Mes anterior', nextMonth: 'Mes següent',
   patEmptyT: 'Encara no hi ha prou dades', patSoFar: 'De moment: {s} i {d}.',
   patEmpty: 'Quan hi hagi unes quantes setmanes apuntades, aquí es veurà a quina hora i quins dies passen les absències, i què hi ha hagut abans.',
   hourAria: 'Absències per hora del dia:', dowAria: 'Absències per dia de la setmana:', gapsAria: "Dies entre absències, de la més antiga a l'última:",
@@ -47,35 +40,27 @@ const S = {
   factorsRead: "El dia de cada absència i el d'abans ({b} dies), comparats amb la resta ({r} dies).",
   byHour: 'A quina hora passen', peak: "On n'hi ha més: de {a} a {b} h ({n} de {total}).",
   byDow: 'Quin dia de la setmana',
-  gaps: 'Dies entre una absència i la següent', gapsHint: 'Si pugen i baixen amb regularitat, pot haver-hi un cicle.', gapsNeed: 'Calen almenys 3 absències.',
+  gaps: 'Dies entre una absència i la següent',
   factors: "Què passa abans d'una absència",
   needMore: 'Calen almenys 14 dies apuntats per comparar. Ara n\'hi ha {d}.',
   noDiff: 'Encara no hi ha prou respostes per comparar cap factor.',
   colBefore: "Dies d'abans", colOther: 'Altres dies',
   caveat: 'Són pistes per comentar amb el neuròleg, no proves.',
-  fc_sleepShort: 'Menys de 6 hores al llit', fc_bedLate: 'A dormir més tard del que acostuma', fc_wakeEarly: "Llevat més d'hora del que acostuma", fc_busy: 'Dia molt mogut',
-  fc_alcohol: "2 copes o més d'alcohol", fc_coffee: '3 cafès o més', fc_dose: 'Presa saltada',
-  fc_argue: 'Discussió o disgust', fc_news: 'Mala notícia', fc_routine: 'Canvi de rutina o viatge',
-  fc_ill: 'Malalt o amb febre', fc_stomach: 'Vòmits o diarrea', fc_meal: 'Àpat saltat', fc_heat: 'Molta calor', fc_newmed: 'Medicament nou',
   chgEffect: 'Abans i després de cada canvi', chgAB: '{a} els 30 dies abans, {b} els 30 dies després.', chgWait: '{a} els 30 dies abans. Encara no han passat 30 dies des del canvi.',
-  medsT: 'Medicació actual', medsHelp: "Canvia-la aquí quan el neuròleg la canviï. El canvi queda apuntat a l'historial amb la data.",
+  medsT: 'El que prenc ara', medsHelp: "Canvia-la aquí quan el neuròleg la canviï. El canvi queda apuntat a l'historial amb la data.",
   medName: 'Nom i dosi de la presa', medTime: 'Hora de la presa', medHeadName: 'Nom i dosi', medHeadTime: 'Hora', addMed: 'Afegeix una presa', remove: 'Treu la presa de {name}',
   medFrom: 'Des de quin dia', medFromHelp: "Quedarà apuntat a l'historial com a canvi de medicació.", medSave: 'Desa el canvi de medicació', medDiscard: 'Descarta el canvi',
   medSaved: 'Canvi de medicació desat.', medNone: 'Sense medicació',
-  keyHelp: 'La mateixa clau a tots els telèfons de la família.',
-  dataT: 'Dades', share: 'Envia les dades', shareHint: 'Dos fitxers per al neuròleg o la família.',
-  importBtn: 'Importa un fitxer', importOk: 'Dades importades.', importBad: "Aquest fitxer no es pot llegir.",
+  dataT: 'Per a la família', share: 'Envia les dades', shareHint: 'Dos fitxers per al neuròleg o la família.',
   syncOk: 'Tot pujat. Última vegada: {when}.', syncOkNoTime: 'Tot pujat.', syncPending: 'Pujant els canvis…',
   syncOff: 'Sense connexió. Queda desat al telèfon i es pujarà després.',
-  syncNoKey: 'Només es desa en aquest telèfon. Cal la clau familiar per tenir còpia.',
-  syncBadKey: 'No hi ha cap diari amb aquesta clau. Revisa-la a Ajustos.',
+  syncNoKey: "Només es desa en aquest telèfon. Per tenir-ne còpia, obre l'enllaç del diari.",
+  syncBadKey: "Aquest enllaç no obre cap diari. Torna a obrir l'enllaç que et van enviar.",
   syncError: "No s'ha pogut actualitzar la còpia. Es tornarà a provar.",
-  keyT: 'Clau familiar', keySave: 'Desa la clau', keyBad: 'La clau té 16 lletres i números.', syncNow: 'Sincronitza ara',
   installT: 'Instal·la-la a l\'iPhone', installHint: 'Obre aquesta pàgina amb el Safari, toca Compartir i tria «Afegeix a la pantalla d\'inici».',
   installHintOther: 'Al menú del navegador, tria «Afegeix a la pantalla d\'inici» o «Instal·la l\'aplicació».',
   installBanner: 'Per tenir-la com una app: toca Compartir i «Afegeix a la pantalla d\'inici». Toca aquí per amagar aquest avís.',
   about: 'Aquest diari ajuda a trobar patrons. No substitueix el consell mèdic.',
-  privacy: "Les dades es desen xifrades. Només qui té l'enllaç del diari les pot llegir.",
   copyDiaryLink: "Copia l'enllaç del diari", copied: 'Enllaç copiat.', copyFail: "No s'ha pogut copiar. Copia'l a mà.",
   newT: 'Diari nou', newIntro: "Es crearà un diari buit i privat. Les dades es desen xifrades i només qui tingui l'enllaç les podrà llegir.",
   newBtn: 'Crea el diari', newBusy: 'Creant el diari…', newDoneT: 'Diari creat',
@@ -167,11 +152,15 @@ const newId = (p) => p + Date.now().toString(36) + Math.random().toString(36).sl
 const meds = () => (Array.isArray(state.settings.meds) ? state.settings.meds : []);
 const dayRec = (date) => state.days[date] || (state.days[date] = { _t: {} });
 
-// The daily questions ask for facts he can check (a clock time, a count,
-// something that happened), never for how he felt.
-const CORE = ['bed', 'wake', 'day', 'alcohol', 'coffee'];
-const EVENTS = ['argue', 'news', 'routine'];
-const FLAGS = ['dose', 'meal', 'ill', 'stomach', 'heat', 'newmed'];
+// The daily entry is a list of things he can check afterwards (went to bed
+// late, missed a dose, had an argument), never a rating of how he felt. An
+// ordinary day is one tap: ok marks the day as logged with nothing ticked.
+const NIGHT = ['late', 'early', 'badnight'];
+const DAYTIME = ['dose', 'meal', 'alcohol', 'upset', 'busy', 'routine'];
+const HEALTH = ['ill', 'newmed'];
+const FLAGS = NIGHT.concat(DAYTIME, HEALTH);
+const anyFlag = (d) => FLAGS.some((f) => d['f_' + f] === true);
+const isLogged = (d) => !!d && (d.ok === true || anyFlag(d));
 
 function index() {
   if (memo) return memo;
@@ -188,17 +177,6 @@ function index() {
   return (memo = { list, byDate, changes });
 }
 const szOn = (date) => index().byDate[date] || [];
-const hasCore = (d) => !!d && CORE.some((f) => d[f] != null);
-function missing(date) {
-  const d = state.days[date] || {};
-  return CORE.filter((f) => d[f] == null).length;
-}
-function dayStatus(date) {
-  const d = state.days[date];
-  if (!d) return 0;
-  const answered = CORE.filter((f) => d[f] != null).length;
-  return answered === 0 ? 0 : answered === CORE.length ? 2 : 1;
-}
 
 /* ---------- Sync ---------- */
 // The server holds one encrypted document per diary and can read none of it.
@@ -296,7 +274,7 @@ async function runSync() {
 }
 
 /* ---------- UI state ---------- */
-const ui = { mode: 'app', tab: 'day', date: today(), lastToday: today(), sheet: null, sheetNew: false, confirmDel: false, cal: today().slice(0, 7), msg: '', invite: '', created: '', busy: false, flash: '', medDraft: null };
+const ui = { mode: 'app', tab: 'day', date: today(), lastToday: today(), sheet: null, sheetNew: false, confirmDel: false, cal: today().slice(0, 7), tools: false, msg: '', invite: '', created: '', busy: false, flash: '', medDraft: null };
 {
   // An invitation link (#nou=CODE) opens the screen that creates a new diary.
   const m = /[#&]nou=([^&]*)/.exec(location.hash);
@@ -330,6 +308,7 @@ const I = {
   tabPat: '<path d="M3.5 20.5h17"></path><path class="is-thick" d="M7 16.5v-4M12 16.5v-10M17 16.5v-7"></path>',
   tabSet: '<path d="M10.3 4.9l.4-2.4h2.6l.4 2.4 2.1.9 2-1.4 1.8 1.8-1.4 2 .9 2.1 2.4.4v2.6l-2.4.4-.9 2.1 1.4 2-1.8 1.8-2-1.4-2.1.9-.4 2.4h-2.6l-.4-2.4-2.1-.9-2 1.4-1.8-1.8 1.4-2-.9-2.1-2.4-.4v-2.6l2.4-.4.9-2.1-1.4-2 1.8-1.8 2 1.4z"></path><circle cx="12" cy="12" r="3"></circle>',
   // Not in the artboards; drawn to the same grid and weight.
+  tabMed: '<rect x="3.5" y="8" width="17" height="8" rx="4" transform="rotate(-45 12 12)"></rect><path d="M9.2 9.2l5.6 5.6"></path>',
   moon: '<path d="M19.6 14.3A8 8 0 0 1 9.7 4.4a8 8 0 1 0 9.9 9.9z"></path>',
   info: '<circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><path class="is-thick" d="M12 7.6v.1"></path>',
   copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"></path>',
@@ -346,23 +325,19 @@ const section = (id, title, inner) => '<section class="section" aria-labelledby=
 const btn = (act, label, ic, mod, attrs) => '<button type="button" class="btn btn--block' + (mod ? ' btn--' + mod : '') + '" data-act="' + act + '"' + (attrs || '') + '>' + (ic ? icon(ic) : '') + h(label) + '</button>';
 const pageHead = (title) => '<header class="pagehead"><h1 class="pagehead__title">' + h(title) + '</h1></header>';
 const note = (id, value) => '<div class="field"><label class="field__label" for="' + id + '">' + h(t('note')) + '</label><textarea class="textarea" id="' + id + '" rows="2" data-input="' + id + '">' + h(value || '') + '</textarea></div>';
-const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 // A reading someone else reported, or that he is not sure of. It counts like
 // any other, and is drawn dashed wherever a seizure is drawn.
 const doubt = (s) => s.how === 'told' || s.how === 'unsure';
-const szSummary = (s) => {
-  const ty = s.type && S['tys_' + s.type], du = s.dur && s.dur !== 'unknown' && S['du_' + s.dur];
-  return cap([ty && du ? ty + ', ' + lowerFirst(du) : ty || du, doubt(s) && S['hows_' + s.how]].filter(Boolean).join(', '));
-};
+const szSummary = (s) => cap([(s.st === 'asleep' || s.st === 'waking') && S['sts_' + s.st], s.fall === true && S.sfs_fall, s.long === true && S.sfs_long, doubt(s) && S['hows_' + s.how]].filter(Boolean).join(', '));
 const szTime = (s) => (s.tk === false ? '' : s.ts.slice(11, 16));
 const clock = () => localTs(new Date()).slice(11);
 
 // One compartment of the weekly organiser, reused in the month calendar.
 function dayCell(x, kind, selected) {
-  const now = today(), st = dayStatus(x), sz = szOn(x), n = sz.length, num = parseYmd(x).getDate(), future = x > now, unsure = n > 0 && sz.every(doubt);
-  const cls = 'day day--' + kind + (st === 2 ? ' is-full' : st === 1 ? ' is-part' : '') + (n ? ' has-crisi' : '') + (unsure ? ' has-doubt' : '') + (x === now ? ' is-today' : '') + (selected ? ' is-selected' : '');
+  const now = today(), lg = isLogged(state.days[x]), sz = szOn(x), n = sz.length, num = parseYmd(x).getDate(), future = x > now, unsure = n > 0 && sz.every(doubt);
+  const cls = 'day day--' + kind + (lg ? ' is-full' : '') + (n ? ' has-crisi' : '') + (unsure ? ' has-doubt' : '') + (x === now ? ' is-today' : '') + (selected ? ' is-selected' : '');
   const label = (kind === 'week' ? DOW[dowIdx(x)] + ' ' + num : fmtDate(x)) + (x === now ? ', avui' : '') + ', ' +
-    (future ? t('aNotYet') : t(st === 2 ? 'aFull' : st === 1 ? 'aPart' : 'aNone') + (n ? ', ' + nAbs(n) + (unsure ? ', ' + t('hows_unsure') : '') : ''));
+    (future ? t('aNotYet') : t(lg ? 'aFull' : 'aNone') + (n ? ', ' + nAbs(n) + (unsure ? ', ' + t('hows_unsure') : '') : ''));
   return '<button type="button" class="' + cls + '" data-act="' + (kind === 'week' ? 'date' : 'goto') + '" data-d="' + x + '"' + (future ? ' disabled' : '') + (selected ? ' aria-current="date"' : '') + ' aria-label="' + h(label) + '">' +
     (kind === 'week' ? '<span class="day__abbr">' + DOW_S[dowIdx(x)] + '</span>' : '') + '<span class="day__num">' + num + '</span><span class="day__level"></span></button>';
 }
@@ -370,15 +345,18 @@ const navBtn = (act, n, label, ic, off) => '<button type="button" class="iconbtn
 
 /* ---------- Day ---------- */
 function dayHead() {
-  const date = ui.date, now = today(), near = date === now || date === addDays(now, -1), mon = addDays(date, -dowIdx(date));
+  const date = ui.date, now = today(), near = date === now || date === addDays(now, -1);
+  // The strip is the last seven days with today at the right, so yesterday is
+  // always one tap away. For an older day opened from the calendar it is the
+  // seven days ending on that day.
+  const end = diffDays(now, date) < 7 ? now : date;
   let week = '';
-  for (let i = 0; i < 7; i++) { const x = addDays(mon, i); week += dayCell(x, 'week', x === date); }
+  for (let i = 6; i >= 0; i--) { const x = addDays(end, -i); week += dayCell(x, 'week', x === date); }
   const hint = !standalone && isIOS && !store.get(LS_HINT)
     ? '<button type="button" class="banner banner--tap" data-act="hint-off">' + icon(I.info) + '<span>' + h(t('installBanner')) + '</span></button>' : '';
   return '<p class="banner" role="status" data-sync-banner hidden>' + icon(I.offline) + '<span data-sync-text></span></p>' + hint +
     '<header class="dayhead"><div class="dayhead__text"><h1 class="dayhead__title">' + h(cap(near ? relDay(date) : DOW[dowIdx(date)])) + '</h1>' +
-    '<p class="dayhead__date">' + h(near ? fmtLong(date) : fmtDate(date)) + '</p></div><div class="dayhead__nav">' +
-    navBtn('shift', -1, t('prevDay'), I.left) + navBtn('shift', 1, t('nextDay'), I.right, date >= now) + '</div></header>' +
+    '<p class="dayhead__date">' + h(near ? fmtLong(date) : fmtDate(date)) + '</p></div></header>' +
     '<nav class="week" aria-label="' + h(t('weekLabel')) + '">' + week + '</nav>';
 }
 function lastLine() {
@@ -402,17 +380,10 @@ function viewDay() {
   }
   if (isToday) o += '<p class="quiet">' + h(lastLine()) + '</p>';
 
-  const pick = (f, vals, label) => vals.map((v) => choice('day', { f, v }, label(v), d[f] === v)).join('');
-  const marks = (list) => list.map((f) => choice('flag', { f }, t('f_' + f), !!d['f_' + f])).join('');
-  o += section('s-day', t('dayTitle'), btn('normal', t('normalBtn'), I.check) +
-    field(t('bed'), 3, pick('bed', [21, 22, 23, 24, 25, 26], (v) => t('bed' + v))) +
-    field(t('wake'), 3, pick('wake', [5, 6, 7, 8, 9, 10], (v) => t('wake' + v))) +
-    field(t('day'), 3, pick('day', [1, 2, 3], (v) => t('d' + v))) +
-    field(t('alcohol'), 4, pick('alcohol', [0, 1, 2, 3], (v) => (v === 0 ? t('none') : v === 3 ? t('more3') : String(v)))) +
-    field(t('coffee'), 4, pick('coffee', [0, 1, 2, 3], (v) => (v === 3 ? t('more3') : String(v)))) +
-    field(t('events'), 'wrap', marks(EVENTS)) +
-    field(t('flags'), 'wrap', marks(FLAGS)) +
-    note('day-note', d.note));
+  const marks = (list) => list.map((f) => choice('flag', { f }, t('f_' + f), d['f_' + f] === true)).join('');
+  o += section('s-day', t('dayTitle'),
+    '<div class="field"><div class="choices choices--stack">' + choice('normal', {}, t('normalBtn'), d.ok === true && !anyFlag(d)) + '</div><p class="field__help">' + h(t('dayOr')) + '</p></div>' +
+    field(t('gNight'), 'wrap', marks(NIGHT)) + field(t('gDay'), 'wrap', marks(DAYTIME)) + field(t('gHealth'), 'wrap', marks(HEALTH)));
   return o;
 }
 
@@ -429,16 +400,13 @@ function sheetSz() {
   const s = curSz();
   if (!s) return '';
   const fresh = ui.sheet.fresh, pick = (f, vals, key) => vals.map((v) => choice('sz', { f, v }, t(key + v), s[f] === v)).join('');
-  const shifts = fresh && typeof s.c === 'number' && s.tk !== false
-    ? '<div class="choices choices--2">' + [0, 15, 30, 60].map((min) => choice('sz-shift', { min }, t('ago' + min), s.ts === localTs(new Date(s.c - min * 60000)))).join('') + '</div>' : '';
-  const body = '<fieldset class="field"><legend class="field__label">' + h(t('when')) + '</legend>' + shifts + '<div class="pair">' +
+  const body = '<fieldset class="field"><legend class="field__label">' + h(t('when')) + '</legend><div class="pair">' +
     '<div class="field"><label class="field__label" for="sz-date">' + h(t('dayLbl')) + '</label><input class="input input--figures" id="sz-date" type="date" data-change="sz-date" max="' + today() + '" value="' + h(s.ts.slice(0, 10)) + '"></div>' +
     '<div class="field"><label class="field__label" for="sz-time">' + h(t('timeLbl')) + '</label><input class="input input--figures" id="sz-time" type="time" data-change="sz-time" value="' + h(szTime(s)) + '"></div></div></fieldset>' +
-    field(t('type'), 'stack', pick('type', ['strong', 'mild', 'aura', 'unknown'], 'ty_')) +
-    field(t('dur'), 2, pick('dur', ['1', '2', '5', 'more', 'unknown'], 'du_'), s.dur === 'more' ? '<p class="notice" role="alert">' + icon(I.phone) + '<span>' + h(t('emergency')) + '</span></p>' : '') +
     field(t('st'), 3, pick('st', ['awake', 'asleep', 'waking'], 'st_')) +
     field(t('how'), 'stack', pick('how', ['self', 'told', 'unsure'], 'how_')) +
-    field(t('aura'), 2, choice('sz', { f: 'aura', v: 'yes' }, t('yes'), s.aura === 'yes') + choice('sz', { f: 'aura', v: 'no' }, t('no'), s.aura === 'no')) +
+    field(t('szFacts'), 'stack', ['fall', 'long'].map((f) => choice('sz-flag', { f }, t('sf_' + f), s[f] === true)).join(''),
+      s.long === true ? '<p class="notice" role="alert">' + icon(I.phone) + '<span>' + h(t('emergency')) + '</span></p>' : '') +
     note('sz-note', s.note) +
     '<div class="sheet__end">' + btn('sz-del', fresh ? t('oops') : ui.confirmDel ? t('delSure') : t('del'), I.trash, 'destructive') + '</div>';
   return sheetShell('sz-title', t('szTitle'),
@@ -470,35 +438,23 @@ function viewHist() {
   let o = pageHead(t('tabHist')) + '<section class="cal" aria-label="' + h(t('calLabel')) + '"><div class="cal__nav">' +
     navBtn('cal', -1, t('prevMonth'), I.left) + '<h2 class="cal__month">' + h(cap(MONTHS[m - 1]) + ' de ' + y) + '</h2>' + navBtn('cal', 1, t('nextMonth'), I.right, ui.cal >= now.slice(0, 7)) + '</div>' +
     '<div class="cal__weekdays" aria-hidden="true">' + DOW_S.map((x) => '<span>' + x + '</span>').join('') + '</div><div class="cal__grid">' + grid + '</div>' +
-    '<ul class="legend">' + key('crisi', 'legSz') + key('doubt', 'legDoubt') + key('full', 'legFull') + key('part', 'legPart') + key('', 'legNone') + key('today', 'legToday') + '</ul></section>';
-  o += '<div class="section stack">' + btn('sz-past', t('addPast'), I.plus, '', ' data-d="' + addDays(now, -1) + '"') + btn('chg-new', t('addChange'), I.plus) + '</div>';
-
+    '<ul class="legend">' + key('crisi', 'legSz') + key('doubt', 'legDoubt') + key('full', 'legFull') + key('today', 'legToday') + '</ul><p class="field__help">' + h(t('calHelp')) + '</p></section>';
   const { list, changes } = index();
   const row = (act, id, title, meta, metaFirst) => '<li><button type="button" class="row" data-act="' + act + '" data-id="' + h(id) + '"><span>' +
     (metaFirst ? '<span class="row__meta">' + h(meta) + '</span><span class="row__title">' + h(title) + '</span>' : '<span class="row__title">' + h(title) + '</span>' + (meta ? '<span class="row__meta">' + h(meta) + '</span>' : '')) +
     '</span>' + icon(I.right) + '</button></li>';
-  o += section('s-chg', t('changes'), changes.length
-    ? '<ul class="rows">' + changes.slice().reverse().map((c) => row('chg-edit', c.id, c.text, fmtDate(c.date), true)).join('') + '</ul>' : '<p>' + h(t('noChanges')) + '</p>');
   o += section('s-all', t('allSz'), list.length
     ? '<ul class="rows">' + list.slice().reverse().slice(0, 300).map((s) => row('sz-edit', s.id, fmtDate(s.ts.slice(0, 10)) + (szTime(s) ? ', ' + szTime(s) : ''), szSummary(s))).join('') + '</ul>' : '<p>' + h(t('noSzList')) + '</p>');
+  if (changes.length) o += section('s-chg', t('changes'), '<ul class="rows">' + changes.slice().reverse().map((c) => row('chg-edit', c.id, c.text, fmtDate(c.date), true)).join('') + '</ul>');
   return o;
 }
 
 /* ---------- Patterns ---------- */
 // In the charts every block is one seizure, so a bar can be counted.
 const median = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-// Bed and wake times are stored as hours on one line: 23 is eleven at night,
-// 24 midnight, 25 one in the morning; waking at 7 is 7. u holds his usual
-// (median) times, so "late" and "early" are measured against himself.
-const inBed = (d) => (d.bed == null || d.wake == null ? null : d.wake + 24 - d.bed);
-const FACTORS = [
-  ['sleepShort', (d) => (inBed(d) == null ? null : inBed(d) <= 5)],
-  ['bedLate', (d, u) => (d.bed == null || u.bed == null ? null : d.bed - u.bed >= 1)],
-  ['wakeEarly', (d, u) => (d.wake == null || u.wake == null ? null : u.wake - d.wake >= 1)],
-  ['busy', (d) => (d.day == null ? null : d.day === 3)],
-  ['alcohol', (d) => (d.alcohol == null ? null : d.alcohol >= 2)],
-  ['coffee', (d) => (d.coffee == null ? null : d.coffee >= 3)],
-].concat(EVENTS.concat(FLAGS).map((f) => [f, (d) => (hasCore(d) ? !!d['f_' + f] : null)]));
+// Each thing he can tick is compared between the days around a seizure and
+// the rest. Days he did not log say nothing either way.
+const FACTORS = FLAGS.map((f) => [f, (d) => (isLogged(d) ? d['f_' + f] === true : null)]);
 // Blocks keep the design's size until a column would grow past ~220 px.
 const unitSize = (max, base) => (max * (base + 2) > 220 ? Math.max(3, Math.floor(220 / max) - 2) : base);
 const blocks = (n, size, base) => new Array(n + 1).join('<div class="unit"' + (size !== base ? ' style="height:' + size + 'px"' : '') + '></div>');
@@ -506,7 +462,7 @@ const joinCa = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' i ' + a[a.le
 
 function viewPat() {
   const { list, changes } = index(), now = today();
-  const logged = Object.keys(state.days).filter((k) => hasCore(state.days[k]));
+  const logged = Object.keys(state.days).filter((k) => isLogged(state.days[k]));
   if (list.length < 3) {
     return pageHead(t('tabPat')) + '<div class="empty"><svg class="icon empty__picture" viewBox="0 0 120 72" aria-hidden="true"><path d="M4 68h112"></path><rect class="is-dashed" x="14" y="38" width="18" height="30" rx="3"></rect><rect class="is-dashed" x="42" y="14" width="18" height="54" rx="3"></rect><rect class="is-dashed" x="70" y="46" width="18" height="22" rx="3"></rect><rect class="is-dashed" x="98" y="30" width="18" height="38" rx="3"></rect></svg>' +
       '<h2 class="empty__title">' + h(t('patEmptyT')) + '</h2><p>' + h(t('patEmpty')) + '</p><p>' + h(t('patSoFar', { s: nAbs(list.length), d: logged.length === 1 ? '1 dia apuntat' : logged.length + ' dies apuntats' })) + '</p></div>';
@@ -555,18 +511,17 @@ function viewPat() {
   if (logged.length < 14) {
     cmp = '<p class="reading">' + h(t('needMore', { d: logged.length })) + '</p>';
   } else {
-    const rows = [], answers = (f) => logged.map((k) => state.days[k][f]).filter((v) => v != null);
-    const usual = { bed: median(answers('bed')), wake: median(answers('wake')) };
+    const rows = [];
     for (const [name, fn] of FACTORS) {
       const b = { y: 0, n: 0 }, r = { y: 0, n: 0 };
-      for (const k of Object.keys(state.days)) { const v = fn(state.days[k], usual); if (v == null) continue; const x = win.has(k) ? b : r; x.n++; if (v) x.y++; }
+      for (const k of Object.keys(state.days)) { const v = fn(state.days[k]); if (v == null) continue; const x = win.has(k) ? b : r; x.n++; if (v) x.y++; }
       if (b.n >= 1 && r.n >= 5 && b.y + r.y >= 1) rows.push({ name, pb: Math.round((b.y / b.n) * 100), pr: Math.round((r.y / r.n) * 100) });
     }
     rows.sort((x, y) => (y.pb - y.pr) - (x.pb - x.pr));
     const line = (label, p, other) => '<div class="compare__row"><span>' + h(label) + '</span><div class="compare__track"><div class="compare__bar' + (other ? ' compare__bar--other' : '') + '" style="width:' + p + '%"></div></div><span class="compare__value">' + p + '%</span></div>';
     const nb = logged.filter((k) => win.has(k)).length;
     cmp = '<p class="reading">' + h(t('factorsRead', { b: nb, r: logged.length - nb })) + '</p>' + (rows.length
-      ? rows.map((x) => '<div class="compare"><p class="compare__title">' + h(t('fc_' + x.name)) + '</p>' + line(t('colBefore'), x.pb) + line(t('colOther'), x.pr, true) + '</div>').join('')
+      ? rows.map((x) => '<div class="compare"><p class="compare__title">' + h(t('f_' + x.name)) + '</p>' + line(t('colBefore'), x.pb) + line(t('colOther'), x.pr, true) + '</div>').join('')
       : '<p>' + h(t('noDiff')) + '</p>');
   }
   o += section('s-cmp', t('factors'), cmp);
@@ -594,6 +549,7 @@ function editMeds(change) {
 }
 function viewSet() {
   const ms = ui.medDraft || meds(), changed = medsChanged();
+  const said = (own) => (ui.msg && (ui.msg === t('medSaved')) === own ? '<p class="status" role="status"><span>' + h(ui.msg) + '</span></p>' : '');
   let p = ms.length ? '<div class="presa presa--head" aria-hidden="true"><span>' + h(t('medHeadName')) + '</span><span>' + h(t('medHeadTime')) + '</span><span></span></div>' : '';
   for (const m of ms) {
     p += '<div class="presa"><input class="input" type="text" aria-label="' + h(t('medName')) + '" autocomplete="off" data-input="med-name" data-id="' + h(m.id) + '" value="' + h(m.name) + '">' +
@@ -604,18 +560,15 @@ function viewSet() {
     '<p class="field__help" id="med-help"' + (changed ? ' hidden' : '') + '>' + h(t('medsHelp')) + '</p>' +
     '<div id="med-save"' + (changed ? '' : ' hidden') + '><div class="field"><label class="field__label" for="med-date">' + h(t('medFrom')) + '</label>' +
     '<input class="input input--figures" type="date" id="med-date" max="' + today() + '" value="' + today() + '"><p class="field__help">' + h(t('medFromHelp')) + '</p></div>' +
-    '<div class="field stack">' + btn('med-save', t('medSave'), '', 'primary') + btn('med-discard', t('medDiscard'), '', 'quiet') + '</div></div>';
+    '<div class="field stack">' + btn('med-save', t('medSave'), '', 'primary') + btn('med-discard', t('medDiscard'), '', 'quiet') + '</div></div>' + said(true);
   let o = pageHead(t('tabSet')) + section('s-meds', t('medsT'), p);
 
-  o += section('s-data', t('dataT'), btn('share', t('share'), I.send) +
-    '<p class="status" role="status">' + icon(I.check, 'icon--sm') + '<span data-sync></span></p>' +
-    (ui.msg ? '<p class="status" role="status"><span>' + h(ui.msg) + '</span></p>' : '') +
-    '<div class="field"><label class="field__label" for="key">' + h(t('keyT')) + '</label><input class="input" id="key" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + h(secret) + '">' +
-    '<p class="field__help">' + h(t('keyHelp')) + ' ' + h(t('privacy')) + '</p></div>' +
-    '<div class="field stack">' + btn('key-save', t('keySave')) + (secret ? btn('copy-link', t('copyDiaryLink'), I.copy) : '') + btn('sync-now', t('syncNow')) +
-    '<label class="btn btn--block filebtn">' + h(t('importBtn')) + '<input type="file" accept=".json,application/json" data-change="import"></label></div>');
-
   if (!standalone) o += section('s-inst', t('installT'), '<p>' + h(t(isIOS ? 'installHint' : 'installHintOther')) + '</p>');
+  // Sending the data and copying the link are for whoever looks after the
+  // diary. They stay out of his way: a tap on the sync line shows them.
+  o += '<div class="section"><button type="button" class="status status--tap" data-act="tools" aria-expanded="' + (ui.tools ? 'true' : 'false') + '">' + icon(I.check, 'icon--sm') + '<span data-sync></span></button></div>';
+  if (ui.tools) o += section('s-data', t('dataT'), btn('share', t('share'), I.send) + '<p class="field__help">' + h(t('shareHint')) + '</p>' +
+    (secret ? '<div class="field">' + btn('copy-link', t('copyDiaryLink'), I.copy) + '</div>' : '') + said(false));
   return o + '<p class="footnote">' + h(t('about')) + '</p>';
 }
 
@@ -631,14 +584,14 @@ function viewNew() {
 }
 
 /* ---------- Render ---------- */
-// The screen, the completion bar, the tabs and the sheet layer are fixed
+// The screen, the tabs and the sheet layer are fixed
 // regions of the design's .app frame; only their contents are redrawn, so the
 // screen keeps its scroll position between taps.
 const VIEW = { day: viewDay, hist: viewHist, pat: viewPat, set: viewSet };
 const app = document.getElementById('app');
 app.className = 'app';
-app.innerHTML = '<main class="screen"></main><p class="completion" role="status" hidden></p><nav class="tabbar" aria-label="Seccions"></nav><div></div>';
-const [elScreen, elDone, elTabs, elOver] = app.children;
+app.innerHTML = '<main class="screen"></main><nav class="tabbar" aria-label="Seccions"></nav><div></div>';
+const [elScreen, elTabs, elOver] = app.children;
 
 const darkQuery = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
 const applyTheme = () => { document.documentElement.dataset.theme = darkQuery && darkQuery.matches ? 'dark' : 'light'; };
@@ -646,16 +599,10 @@ applyTheme();
 if (darkQuery) { if (darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme); else if (darkQuery.addListener) darkQuery.addListener(applyTheme); }
 
 function render(top) {
-  if (ui.mode === 'new') { elScreen.innerHTML = viewNew(); elDone.hidden = true; elTabs.hidden = true; elOver.innerHTML = ''; return; }
+  if (ui.mode === 'new') { elScreen.innerHTML = viewNew(); elTabs.hidden = true; elOver.innerHTML = ''; return; }
   const was = elOver.querySelector('.sheet__body'), keep = was ? was.scrollTop : 0;
   elScreen.innerHTML = VIEW[ui.tab]();
-  const isDay = ui.tab === 'day', miss = isDay ? missing(ui.date) : 0;
-  elDone.hidden = !isDay;
-  if (isDay) {
-    elDone.className = 'completion' + (miss ? '' : ' is-complete');
-    elDone.innerHTML = icon(miss ? I.part : I.check) + '<span>' + h(miss === 0 ? t('complete') : miss === 1 ? t('missing1') : t('missingN', { n: miss })) + '</span>';
-  }
-  elTabs.innerHTML = [['day', 'tabDay', I.tabDay], ['hist', 'tabHist', I.tabHist], ['pat', 'tabPat', I.tabPat], ['set', 'tabSet', I.tabSet]].map(([id, k, ic]) =>
+  elTabs.innerHTML = [['day', 'tabDay', I.tabDay], ['hist', 'tabHist', I.tabHist], ['pat', 'tabPat', I.tabPat], ['set', 'tabSet', I.tabMed]].map(([id, k, ic]) =>
     '<button type="button" class="tab" data-act="tab" data-tab="' + id + '"' + (ui.tab === id ? ' aria-current="page"' : '') + '>' + icon(ic) + '<span>' + h(t(k)) + '</span></button>').join('');
   elOver.innerHTML = sheet();
   const now = elOver.querySelector('.sheet__body');
@@ -679,20 +626,19 @@ const csv = (rows) => '﻿' + rows.map((r) => r.map(csvCell).join(',')).join('\r
 function buildDaysCsv() {
   const { list, byDate, changes } = index(), ds = new Set(Object.keys(state.days));
   list.forEach((s) => ds.add(s.ts.slice(0, 10))); changes.forEach((c) => ds.add(c.date));
-  // bed_hour runs past midnight: 23 is 11 pm, 24 midnight, 25 is 1 am. The first and last options are open-ended (21 = before 10 pm, 26 = after 1 am; 5 = before 6 am, 10 = after 9 am).
-  const rows = [['date', 'seizures', 'seizure_times', 'bed_hour', 'wake_hour', 'hours_in_bed', 'day_1quiet_2normal_3busy', 'alcohol_drinks', 'coffees', 'argument_or_upset', 'bad_news', 'routine_change_or_travel', 'missed_dose', 'skipped_meal', 'ill_or_fever', 'vomiting_or_diarrhea', 'heat', 'new_medicine', 'medication_change', 'note']];
+  // day_logged is 1 when he marked the day (a normal day, or anything ticked). The columns after it are 0 or 1 on logged days and empty on the rest.
+  const rows = [['date', 'seizures', 'seizure_times', 'day_logged', 'late_to_bed', 'up_early', 'bad_night', 'missed_dose', 'skipped_meal', 'alcohol_2_or_more', 'upset_or_bad_news', 'busy_day', 'routine_change_or_travel', 'ill', 'new_medicine', 'medication_change']];
   Array.from(ds).sort().forEach((date) => {
-    const d = state.days[date] || {}, sz = byDate[date] || [];
-    const flag = (f) => (hasCore(d) ? (d['f_' + f] ? 1 : 0) : '');
-    rows.push([date, sz.length, sz.map(szTime).filter(Boolean).join(' '), d.bed, d.wake, inBed(d), d.day, d.alcohol, d.coffee]
-      .concat(EVENTS.concat(FLAGS).map(flag), [changes.filter((c) => c.date === date).map((c) => c.text).join('; '), d.note]));
+    const d = state.days[date] || {}, sz = byDate[date] || [], lg = isLogged(d);
+    rows.push([date, sz.length, sz.map(szTime).filter(Boolean).join(' '), lg ? 1 : 0]
+      .concat(FLAGS.map((f) => (lg ? (d['f_' + f] === true ? 1 : 0) : '')), [changes.filter((c) => c.date === date).map((c) => c.text).join('; ')]));
   });
   return csv(rows);
 }
 function buildSzCsv() {
   // how_known: self (he noticed), told (someone else reported it) or unsure. The last two are lower-confidence readings.
-  const rows = [['date', 'time', 'type', 'duration', 'state', 'warning_before', 'how_known', 'note']];
-  index().list.forEach((s) => rows.push([s.ts.slice(0, 10), szTime(s), s.type, s.dur, s.st, s.aura, s.how, s.note]));
+  const rows = [['date', 'time', 'state', 'how_known', 'fall_or_convulsions', 'over_5_minutes', 'note']];
+  index().list.forEach((s) => rows.push([s.ts.slice(0, 10), szTime(s), s.st, s.how, s.fall === true ? 1 : 0, s.long === true ? 1 : 0, s.note]));
   return csv(rows);
 }
 async function exportData() {
@@ -710,20 +656,18 @@ async function exportData() {
 /* ---------- Actions ---------- */
 function openSz(id, fresh) { ui.sheet = { type: 'sz', id, fresh: !!fresh }; ui.sheetNew = true; ui.confirmDel = false; render(); }
 const ACT = {
-  tab(d) { ui.tab = d.tab; ui.sheet = null; ui.msg = ''; if (d.tab === 'day') ui.date = today(); if (d.tab === 'hist') ui.cal = today().slice(0, 7); render(true); },
+  tab(d) { ui.tab = d.tab; ui.sheet = null; ui.msg = ''; ui.tools = false; if (d.tab === 'day') ui.date = today(); if (d.tab === 'hist') ui.cal = today().slice(0, 7); render(true); },
   date(d) { ui.date = d.d; render(); },
   goto(d) { ui.date = d.d; ui.tab = 'day'; render(true); },
-  shift(d) { const x = addDays(ui.date, +d.n); if (x <= today()) { ui.date = x; render(); } },
   'hint-off'() { store.set(LS_HINT, '1'); render(); },
-  day(d) { const r = dayRec(ui.date), v = +d.v; setF(r, d.f, r[d.f] === v ? null : v); commit(); render(); },
-  flag(d) { const r = dayRec(ui.date), k = 'f_' + d.f; setF(r, k, r[k] ? null : true); commit(); render(); },
+  // Ticking anything also marks the day as logged.
+  flag(d) { const r = dayRec(ui.date), k = 'f_' + d.f; setF(r, k, r[k] === true ? null : true); if (r.ok !== true) setF(r, 'ok', true); commit(); render(); },
+  // "Nothing out of the ordinary": clears whatever was ticked. A second tap
+  // takes the day back to not logged.
   normal() {
-    // Fills only what is still unanswered: an ordinary day, no alcohol, and
-    // the number of coffees he has most often logged in the last two weeks.
-    const r = dayRec(ui.date), recent = Object.keys(state.days).sort().slice(-14).map((k) => state.days[k].coffee).filter((v) => v != null);
-    const count = (x) => recent.filter((v) => v === x).length;
-    const usual = recent.length ? recent.slice().sort((a, b) => count(b) - count(a))[0] : null;
-    [['day', 2], ['alcohol', 0], ['coffee', usual]].forEach(([f, v]) => { if (r[f] == null && v != null) setF(r, f, v); });
+    const r = dayRec(ui.date), was = r.ok === true && !anyFlag(r);
+    FLAGS.forEach((f) => { if (r['f_' + f] === true) setF(r, 'f_' + f, null); });
+    setF(r, 'ok', was ? null : true);
     commit(); render();
   },
   'sz-now'() {
@@ -745,7 +689,7 @@ const ACT = {
   },
   'sz-edit'(d) { if (state.seizures[d.id]) openSz(d.id, false); },
   sz(d) { const s = curSz(); if (!s) return; setF(s, d.f, s[d.f] === d.v ? null : d.v); commit(); render(); },
-  'sz-shift'(d) { const s = curSz(); if (!s) return; setF(s, 'ts', localTs(new Date((s.c || Date.now()) - +d.min * 60000))); setF(s, 'tk', true); commit(); render(); },
+  'sz-flag'(d) { const s = curSz(); if (!s) return; setF(s, d.f, s[d.f] === true ? null : true); commit(); render(); },
   'sz-del'() {
     const s = curSz(); if (!s) return;
     if (!ui.sheet.fresh && !ui.confirmDel) { ui.confirmDel = true; render(); return; }
@@ -753,7 +697,6 @@ const ACT = {
   },
   close() { if (ui.sheet && ui.sheet.fresh) ui.flash = ui.sheet.id; ui.sheet = null; ui.confirmDel = false; render(); },
   cal(d) { const [y, m] = ui.cal.split('-').map(Number), x = new Date(y, m - 1 + +d.n, 1, 12); const v = x.getFullYear() + '-' + pad(x.getMonth() + 1); if (v <= today().slice(0, 7)) { ui.cal = v; render(); } },
-  'chg-new'() { ui.sheet = { type: 'chg', id: null }; ui.sheetNew = true; render(); },
   'chg-edit'(d) { ui.sheet = { type: 'chg', id: d.id }; ui.sheetNew = true; render(); },
   'chg-save'() {
     const dEl = document.getElementById('chg-date'), tEl = document.getElementById('chg-text'), text = tEl.value.trim();
@@ -781,20 +724,7 @@ const ACT = {
   },
   'med-discard'() { ui.medDraft = null; render(); },
   share() { exportData(); },
-  'sync-now'() { runSync(); },
-  'key-save'() {
-    const k = normKey(document.getElementById('key').value);
-    if (!k) { ui.msg = t('keyBad'); render(); return; }
-    if (k !== secret) {
-      // Another key is another diary: switch to its own cache on this phone.
-      secret = k; store.set(LS_KEY, k); vault = null;
-      ({ state, etag, dirty, syncedAt } = loadCache(secret));
-      adoptKeyless();
-      rev++; memo = null; saveLocal();
-      try { history.replaceState(null, '', '#k=' + k); } catch (e) {}
-    }
-    ui.msg = ''; render(); scheduleSync(0);
-  },
+  tools() { ui.tools = !ui.tools; render(); },
   'copy-link'() {
     const link = ui.created || location.origin + '/#k=' + secret;
     const say = (k) => { ui.msg = t(k); render(); };
@@ -819,7 +749,6 @@ const ACT = {
   'open-new'() { if (ui.created) { location.href = ui.created; location.reload(); } },
 };
 const INPUT = {
-  'day-note'(el) { setF(dayRec(ui.date), 'note', el.value || null); commit(); },
   'sz-note'(el) { const s = curSz(); if (s) { setF(s, 'note', el.value || null); commit(); } },
   'med-name'(el) { editMeds((list) => { const m = list.find((x) => x.id === el.dataset.id); if (m) m.name = el.value; }); },
 };
@@ -827,14 +756,6 @@ const CHANGE = {
   'sz-date'(el) { const s = curSz(); if (!s || !el.value) return; setF(s, 'ts', (el.value > today() ? today() : el.value) + s.ts.slice(10, 16)); commit(); afterWhen(s); },
   'sz-time'(el) { const s = curSz(); if (!s || !el.value) return; setF(s, 'ts', s.ts.slice(0, 11) + el.value.slice(0, 5)); setF(s, 'tk', true); commit(); afterWhen(s); },
   'med-time'(el) { editMeds((list) => { const m = list.find((x) => x.id === el.dataset.id); if (m) m.time = el.value; }); },
-  import(el) {
-    const f = el.files && el.files[0]; if (!f) return;
-    f.text().then((txt) => {
-      const data = JSON.parse(txt);
-      if (!data || typeof data !== 'object' || !(data.seizures || data.days || data.settings || data.changes)) throw new Error('shape');
-      state = mergeState(state, data); ui.msg = t('importOk'); commit(); render();
-    }).catch(() => { ui.msg = t('importBad'); render(); });
-  },
 };
 // Native date and time pickers stay open while the value changes, so only the
 // confirmation line is refreshed until the field loses focus.
@@ -857,6 +778,12 @@ document.addEventListener('visibilitychange', () => {
   runSync();
 });
 window.addEventListener('online', () => runSync());
+// Opening another diary's link, or an invitation, in a page that is already
+// open only changes the part after #, so the app starts again with it.
+window.addEventListener('hashchange', () => {
+  const m = /[#&]k=([^&]+)/.exec(location.hash), k = m ? normKey(decodeURIComponent(m[1])) : '';
+  if ((k && k !== secret) || (/[#&]nou=/.test(location.hash) && ui.mode !== 'new')) location.reload();
+});
 window.addEventListener('pageshow', (e) => { if (e.persisted) runSync(); });
 
 if (!isIOS) { const m = document.getElementById('manifest'); if (m) m.href = 'manifest-full.webmanifest'; }

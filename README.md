@@ -2,18 +2,22 @@
 
 [Llegeix-ho en català: què fa i per a què serveix](README.ca.md)
 
-A seizure diary that installs on a phone like an app. One tap logs a seizure; a
-daily check-in takes a few taps and no typing. It keeps a history, draws the
+A seizure diary that installs on a phone like an app, made for someone who
+does not want to learn an app. One tap logs a seizure. The day is one more tap
+("Dia normal") or a tick on whatever happened. It keeps a history, draws the
 patterns, and exports CSV for the neurologist.
 
 The interface is in Catalan and calls a seizure an *absència*, the word the
-family it was built for uses. The daily questions ask only for facts that can
-be checked (when he went to bed and got up, how busy the day was, drinks,
-coffees, things that happened), never for how he felt, because not everyone
-notices their own stress. Medication is not ticked off every day: the current
-medication lives in settings and each change is saved with its date. A seizure
-someone else noticed during sleep can be logged the next morning as a less
-certain entry.
+family it was built for uses. The daily list holds only things that can be
+checked afterwards (went to bed late, missed a dose, had an argument), never a
+rating of how he felt, because not everyone notices their own stress.
+Medication is not ticked off every day: the current medication has its own
+screen and each change is saved with its date. A seizure someone else noticed
+during sleep can be logged the next morning as a less certain entry.
+
+Nothing on his screens is there for anyone else. Sending the data and copying
+the diary link are for whoever looks after the diary, and show only after a
+tap on the sync line at the bottom of Medicació.
 
 No framework and no build step: `public/` is the app, and one small Netlify
 function stores its data.
@@ -61,10 +65,10 @@ What follows from that:
 Limits worth knowing:
 
 - The link is the only credential. Whoever has it can read and write that diary.
-  There is no way to revoke one holder; move to a new diary instead (export,
-  create, import).
+  There is no way to revoke one holder; move to a new diary instead (read the
+  old one with the script, create a new one, merge it in).
 - A lost link cannot be recovered by anyone. A phone that already opened the
-  diary still shows the key under Ajustos.
+  diary can copy it: Medicació, tap the sync line, "Copia l'enllaç del diari".
 - The site operator can see how many diaries exist, their sizes, when they were
   written and the usual request metadata such as IP addresses. Not the contents.
 - A key is 16 characters from a 31-letter alphabet, about 79 bits before
@@ -123,7 +127,12 @@ merge it in:
 node scripts/diari.mjs merge --key XXXX-XXXX-XXXX-XXXX entries.json
 ```
 
-The same file can be loaded on the phone under Ajustos, "Importa un fitxer".
+A seizure has `ts` (`YYYY-MM-DDTHH:mm`, local time), `tk: false` when the hour
+is not known, `st` (`awake`, `asleep` or `waking`), `how` (`self`, `told` or
+`unsure`), `fall` and `long` (true when ticked) and `note`. A day has
+`ok: true` when it was logged, and one flag for each thing ticked: `f_late`,
+`f_early`, `f_badnight`, `f_dose`, `f_meal`, `f_alcohol`, `f_upset`, `f_busy`,
+`f_routine`, `f_ill`, `f_newmed`. A medication change has `date` and `text`.
 
 ## Licence
 
