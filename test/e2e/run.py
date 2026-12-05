@@ -36,18 +36,18 @@ with sync_playwright() as p:
 
     # 2. phone 1 fills in diary A; the server sees only ciphertext
     c1, p1 = phone(); p1.goto(BASE + "/#k=" + A); p1.wait_for_timeout(1200)
-    p1.tap("text=Ajustos"); p1.tap("text=Afegeix una presa"); p1.locator("[data-input='med-name']").last.fill("Keppra 500 mg"); p1.locator("[data-change='med-time']").last.fill("08:00")
-    p1.tap(".tab >> text=Avui"); p1.locator(".chip >> text=A l'hora").first.tap(); p1.locator("[data-f='sleepH'][data-v='6']").tap(); p1.tap("text=Dia normal"); p1.fill("#day-note", "Sopar tard")
-    p1.tap(".big"); p1.wait_for_timeout(200); p1.locator("[data-f='type'][data-v='strong']").tap(); p1.tap(".sheet-head >> text=Fet"); p1.wait_for_timeout(1600)
+    p1.tap(".tab >> text=Ajustos"); p1.tap("text=Afegeix una presa"); p1.locator("[data-input='med-name']").last.fill("Keppra 500 mg"); p1.locator("[data-change='med-time']").last.fill("08:00")
+    p1.tap(".tab >> text=Avui"); p1.locator(".choice >> text=A l'hora").first.tap(); p1.locator("[data-f='sleepH'][data-v='6']").tap(); p1.tap("text=Dia normal"); p1.fill("#day-note", "Sopar tard")
+    p1.tap(".stamp"); p1.wait_for_timeout(200); p1.locator("[data-f='type'][data-v='strong']").tap(); p1.tap(".sheet__foot >> text=Fet"); p1.wait_for_timeout(1600)
     d = dump(); doc = d["docs"][0]
     ok("one stored document, named by a derived id", len(d["docs"]) == 1 and re.fullmatch(r"[0-9a-f]{32}", doc["id"]) is not None and A.replace("-", "").lower() not in doc["id"])
     ok("stored bytes contain no readable diary text", not any(w in doc["latin1"] for w in ["Keppra", "sleepH", "seizures", "Sopar", "settings", A]))
     sA = get(A); ok("diary A decrypts with its key", sA["settings"]["meds"][0]["name"] == "Keppra 500 mg" and sA["days"][TODAY]["sleepH"] == 6 and len(sA["seizures"]) == 1)
-    p1.tap("text=Ajustos"); ok("phone 1 reports backup up to date", "al dia" in p1.inner_text("[data-sync]")); p1.tap(".tab >> text=Avui")
+    p1.tap(".tab >> text=Ajustos"); ok("phone 1 reports everything uploaded", "Tot pujat" in p1.inner_text("[data-sync]")); p1.tap(".tab >> text=Avui")
 
     # 3. second phone on the same diary
     c2, p2 = phone(); p2.goto(BASE + "/#k=" + A); p2.wait_for_timeout(1500)
-    ok("phone 2 sees phone 1's entries", p2.locator(".field-label >> text=Keppra 500 mg").count() == 1 and p2.locator(".row.sz").count() == 1 and pressed(p2, "[data-f='sleepH'][data-v='6']"))
+    ok("phone 2 sees phone 1's entries", p2.locator(".dose__name >> text=Keppra 500 mg").count() == 1 and p2.locator(".entry").count() == 1 and pressed(p2, "[data-f='sleepH'][data-v='6']"))
     p2.locator("[data-f='stress'][data-v='3']").tap(); p2.wait_for_timeout(1500); online(p1)
     ok("phone 1 receives phone 2's change", pressed(p1, "[data-f='stress'][data-v='3']"))
 
@@ -61,20 +61,20 @@ with sync_playwright() as p:
     subprocess.run(["node", os.path.join(HERE, "queue.mjs"), A, json.dumps({"changes": {"cX": {"date": TODAY, "text": "Canvi extern", "_t": {"date": 5, "text": 5}}}})], capture_output=True)
     n412 = dump()["log"].count("PUT 412"); p1.locator("[data-f='alcohol'][data-v='1']").tap(); p1.wait_for_timeout(2200)
     sA = get(A); ok("conflict detected and resolved without losing either write", dump()["log"].count("PUT 412") == n412 + 1 and sA["changes"].get("cX", {}).get("text") == "Canvi extern" and sA["days"][TODAY]["alcohol"] == 1)
-    p1.tap("text=Historial"); ok("the other phone's entry shows up", p1.locator("text=Canvi extern").count() >= 1); p1.tap(".tab >> text=Avui")
+    p1.tap(".tab >> text=Historial"); ok("the other phone's entry shows up", p1.locator("text=Canvi extern").count() >= 1); p1.tap(".tab >> text=Avui")
 
     # 6. a second diary is fully separate
     Bk = key_of(cli("new", "--invite", "TEST-INVITE")[1]); c3, p3 = phone(); p3.goto(BASE + "/#k=" + Bk); p3.wait_for_timeout(1300)
-    ok("diary B starts empty", p3.locator("text=Encara no hi ha cap presa a la llista.").count() == 1 and p3.locator(".row.sz").count() == 0)
+    ok("diary B starts empty", p3.locator("text=Encara no hi ha cap presa a la llista.").count() == 1 and p3.locator(".entry").count() == 0)
     p3.locator("[data-f='sleepH'][data-v='9']").tap(); p3.fill("#day-note", "Nota de B"); p3.wait_for_timeout(1600)
     sA, sB = get(A), get(Bk); ids = [x["id"] for x in dump()["docs"]]
     ok("two documents, two ids", len(set(ids)) == 2)
     ok("B's entries are only in B", sB["days"][TODAY].get("note") == "Nota de B" and sB["days"][TODAY]["sleepH"] == 9 and "meds" not in sB["settings"])
     ok("A is untouched by B", sA["days"][TODAY].get("note") == "Sopar tard" and sA["days"][TODAY]["sleepH"] == 6)
-    p3.tap("text=Ajustos"); p3.fill("#key", A); p3.tap("text=Desa la clau"); p3.wait_for_timeout(1600); p3.tap(".tab >> text=Avui")
+    p3.tap(".tab >> text=Ajustos"); p3.fill("#key", A); p3.tap("text=Desa la clau"); p3.wait_for_timeout(1600); p3.tap(".tab >> text=Avui")
     ok("switching key on the same phone shows A, not a mix", p3.input_value("#day-note") == "Sopar tard" and pressed(p3, "[data-f='sleepH'][data-v='6']") and not pressed(p3, "[data-f='sleepH'][data-v='9']"))
     ok("nothing from B leaked into A on the server", get(A)["days"][TODAY].get("note") == "Sopar tard" and get(A)["days"][TODAY]["sleepH"] == 6)
-    p3.tap("text=Ajustos"); p3.fill("#key", Bk); p3.tap("text=Desa la clau"); p3.wait_for_timeout(1400); p3.tap(".tab >> text=Avui")
+    p3.tap(".tab >> text=Ajustos"); p3.fill("#key", Bk); p3.tap("text=Desa la clau"); p3.wait_for_timeout(1400); p3.tap(".tab >> text=Avui")
     ok("switching back shows B again", p3.input_value("#day-note") == "Nota de B" and pressed(p3, "[data-f='sleepH'][data-v='9']"))
 
     # 7. a key with no diary behind it
@@ -88,7 +88,7 @@ with sync_playwright() as p:
     link = p5b.input_value("input[readonly]")
     ok("new diary link shown", re.fullmatch(re.escape(BASE) + r"/#k=[A-Z2-9-]{19}", link) is not None, link)
     p5b.tap("text=Obre el diari"); p5b.wait_for_timeout(1800)
-    ok("new diary opens and syncs", p5b.locator(".big").count() == 1 and p5b.evaluate("document.querySelector('[data-sync-banner]').hidden") and len(dump()["docs"]) == 3)
+    ok("new diary opens and syncs", p5b.locator(".stamp").count() == 1 and p5b.evaluate("document.querySelector('[data-sync-banner]').hidden") and len(dump()["docs"]) == 3)
 
     # 9. a phone that used the first version carries its entries over
     old = {"v": 1, "settings": {"_t": {}}, "seizures": {"old1": {"ts": "2026-11-20T08:00", "type": "mild", "_t": {"ts": 3, "type": 3}}}, "days": {}, "changes": {}}
@@ -99,7 +99,7 @@ with sync_playwright() as p:
     # 10. entries made before the phone had a key
     c7, p7 = phone(); p7.goto(BASE + "/"); p7.wait_for_timeout(600)
     ok("without a key it says so", "Només es desa en aquest telèfon" in p7.inner_text("[data-sync-banner]"))
-    p7.locator("[data-act='flag'][data-f='meal']").tap(); p7.tap("text=Ajustos"); p7.fill("#key", A.lower().replace("-", " ")); p7.tap("text=Desa la clau"); p7.wait_for_timeout(1700)
+    p7.locator("[data-act='flag'][data-f='meal']").tap(); p7.tap(".tab >> text=Ajustos"); p7.fill("#key", A.lower().replace("-", " ")); p7.tap("text=Desa la clau"); p7.wait_for_timeout(1700)
     ok("keyless entries join the diary once a key is set", get(A)["days"][TODAY].get("f_meal") is True and p7.evaluate("localStorage.getItem('diari.cache.v2.local')") is None and p7.evaluate("location.hash") == "#k=" + A)
     b.close()
 print("requests:", {k: dump()["log"].count(k) for k in ["GET 200", "GET 204", "PUT 201", "PUT 204", "PUT 412"]})

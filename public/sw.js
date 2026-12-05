@@ -1,11 +1,11 @@
 // App shell cache: the app opens instantly and works with no signal.
 // Files are served from the cache and refreshed in the background.
-const CACHE = 'diari-v3';
+const CACHE = 'diari-v4';
 const ASSETS = [
-  './', 'app.css', 'app.js', 'merge.js', 'crypto.js',
+  './', 'llibreta.css', 'app.css', 'app.js', 'merge.js', 'crypto.js',
   'manifest.webmanifest', 'manifest-full.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png',
-  'fonts/ss-400.woff2', 'fonts/ss-700.woff2',
+  'fonts/ahn-400.woff2', 'fonts/ahn-600.woff2', 'fonts/ahn-700.woff2', 'fonts/besley-700.woff2',
 ];
 
 self.addEventListener('install', (e) => {

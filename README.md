@@ -8,6 +8,11 @@ the neurologist. The interface is in Catalan.
 No framework and no build step: `public/` is the app, and one small Netlify
 function stores its data.
 
+The look is the "La llibreta" design system (tokens and components in
+`public/llibreta.css`). The app's markup uses its class names directly, so a
+new version of that file can be dropped in. In it, the stamp colour means a
+seizure and nothing else, and the three tones belong to medication answers.
+
 ## How privacy works
 
 Each diary is reached through a personal link:
@@ -70,7 +75,9 @@ Reading and writing an existing diary never needs the invite.
 
 ```
 public/
-  index.html, app.css   shell and all styling (design tokens at the top of the CSS)
+  index.html            shell
+  llibreta.css          the "La llibreta" design system from Claude Design, kept as delivered
+  app.css               fonts, page frame and the few pieces the design does not cover
   app.js                the whole app: views, actions, sync
   merge.js              field-level merge, shared with the scripts
   crypto.js             key stretching, AES-GCM seal and open
