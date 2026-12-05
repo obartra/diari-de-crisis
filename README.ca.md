@@ -77,7 +77,7 @@ Per veure si res d'això es compleix en una persona concreta cal apuntar també 
 - **Tema clar i fosc,** segons el telèfon.
 - **Tot en català.**
 
-L'aspecte es diu «La llibreta». El botó de la crisi és un segell de goma que deixa l'hora estampada, i la tira de la setmana imita un pastiller: cada dia és un compartiment que s'omple quan està apuntat.
+L'aspecte es diu «La llibreta». El botó de la crisi és un segell de goma que deixa l'hora estampada, i la tira de la setmana imita un pastiller: cada dia és un compartiment que s'omple quan està apuntat. Els [dissenys de referència](design/README.md) són al repositori.
 
 ## Com es fa servir
 
