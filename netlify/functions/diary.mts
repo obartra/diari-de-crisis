@@ -1,6 +1,10 @@
-import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { createHash, timingSafeEqual } from "node:crypto";
+
+// The two shapes Netlify passes and reads, written out here so the function
+// depends on nothing but the storage library.
+type Context = { params: Record<string, string> };
+type Config = { path: string; method: string[] };
 
 // Storage for encrypted diaries. The server only ever holds opaque bytes:
 // each diary is one document named by an id that the phone derives from the
