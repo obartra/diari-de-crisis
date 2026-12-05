@@ -98,7 +98,7 @@ const relDay = (s) => { const n = today(); return s === n ? 'avui' : s === addDa
 /* ---------- Storage and state ---------- */
 // Everything kept on the phone is filed per diary: the cache name includes the
 // key, so opening another diary's link never mixes its entries with this one's.
-const LS_KEY = 'diari.key', LS_HINT = 'diari.installHint', LS_VAULT = 'diari.vault', LS_V1 = 'diari.state.v1';
+const LS_KEY = 'diari.key', LS_HINT = 'diari.installHint', LS_VAULT = 'diari.vault';
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -130,8 +130,7 @@ let { state, etag, dirty, syncedAt } = loadCache(secret);
 let rev = 0, memo = null;
 const saveLocal = () => store.set(cacheName(secret), JSON.stringify({ v: 2, etag, dirty, syncedAt, state }));
 
-// Entries made on this phone before it had a key, or by the first version of
-// the app (which had a single diary), are carried into the diary once.
+// Entries made on this phone before it had a key are carried into the diary once.
 function adopt(name, pick) {
   const raw = store.get(name);
   if (!raw) return;
@@ -142,7 +141,6 @@ function adopt(name, pick) {
   store.del(name);
 }
 const adoptKeyless = () => { if (secret) adopt(cacheName(''), (c) => (c && c.state) || null); };
-if (!storedKey || storedKey === secret) adopt(LS_V1, (s) => (s && s.v === 1 ? s : null));
 adoptKeyless();
 saveLocal();
 
@@ -457,7 +455,7 @@ const median = (a) => { if (!a.length) return null; const s = a.slice().sort((x,
 const FACTORS = FLAGS.map((f) => [f, (d) => (isLogged(d) ? d['f_' + f] === true : null)]);
 // Blocks keep the design's size until a column would grow past ~220 px.
 const unitSize = (max, base) => (max * (base + 2) > 220 ? Math.max(3, Math.floor(220 / max) - 2) : base);
-const blocks = (n, size, base) => new Array(n + 1).join('<div class="unit"' + (size !== base ? ' style="height:' + size + 'px"' : '') + '></div>');
+const blocks = (n, size, base) => new Array(n + 1).join('<div class="unit"' + (size !== base ? ' data-h="' + size + '"' : '') + '></div>');
 const joinCa = (a) => (a.length > 1 ? a.slice(0, -1).join(', ') + ' i ' + a[a.length - 1] : a[0] || '');
 
 function viewPat() {
@@ -486,7 +484,7 @@ function viewPat() {
   const hourRead = [at >= 0 ? t('peak', { a: at, b: (at + 3) % 24 || 24, n: best, total: timed }) : '', asleep ? t('asleepRead', { n: asleep, total }) : ''].filter(Boolean).join(' ');
   o += section('s-hour', t('byHour'), (hourRead ? '<p class="reading">' + h(hourRead) + '</p>' : '') +
     '<div class="chart" role="img" aria-label="' + h(t('hourAria') + ' ' + (joinCa(hours.map((n, i) => (n ? n + ' a les ' + i + ' h' : '')).filter(Boolean)) || '0') + '.') + '">' +
-    '<div class="chart__plot chart__plot--24"' + (hh !== 76 ? ' style="height:' + hh + 'px"' : '') + '>' + hours.map((n, i) => '<div class="chart__col' + (peak(i) ? ' is-peak' : '') + '">' + blocks(n, hs, 22) + '</div>').join('') + '</div>' +
+    '<div class="chart__plot chart__plot--24"' + (hh !== 76 ? ' data-h="' + hh + '"' : '') + '>' + hours.map((n, i) => '<div class="chart__col' + (peak(i) ? ' is-peak' : '') + '">' + blocks(n, hs, 22) + '</div>').join('') + '</div>' +
     '<div class="chart__axis chart__axis--ends" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div></div>');
 
   // Day of the week
@@ -495,14 +493,14 @@ function viewPat() {
   const ds = unitSize(dmax, 26), dh = Math.max(116, dmax * (ds + 2) + 26);
   o += section('s-dow', t('byDow'), (total >= 5 && top.length <= 2 ? '<p class="reading">' + h(t('peakDow', { days: joinCa(top.map((i) => DOW[i])), n: dmax * top.length, total })) + '</p>' : '') +
     '<div class="chart" role="img" aria-label="' + h(t('dowAria') + ' ' + joinCa(dow.map((n, i) => DOW[i] + ' ' + n)) + '.') + '">' +
-    '<div class="chart__plot chart__plot--7"' + (dh !== 116 ? ' style="height:' + dh + 'px"' : '') + '>' + dow.map((n) => '<div class="chart__col">' + blocks(n, ds, 26) + (n ? '<span class="chart__value">' + n + '</span>' : '') + '</div>').join('') + '</div>' +
+    '<div class="chart__plot chart__plot--7"' + (dh !== 116 ? ' data-h="' + dh + '"' : '') + '>' + dow.map((n) => '<div class="chart__col">' + blocks(n, ds, 26) + (n ? '<span class="chart__value">' + n + '</span>' : '') + '</div>').join('') + '</div>' +
     '<div class="chart__axis chart__axis--7" aria-hidden="true">' + DOW_S.map((x) => '<span>' + x + '</span>').join('') + '</div></div>');
 
   // Days between seizures
   const g = gaps.slice(-12), gmax = Math.max(1, ...g), firstShown = dates[dates.length - g.length - 1];
   o += section('s-gap', t('gaps'), '<p class="reading">' + h(t('gapsRead', { min: Math.min(...gaps), max: Math.max(...gaps), last: gaps[gaps.length - 1] })) + '</p>' +
     '<div class="chart" role="img" aria-label="' + h(t('gapsAria') + ' ' + joinCa(g.map(String)) + '.') + '"><div class="chart__plot chart__plot--seq">' +
-    g.map((n) => '<div class="chart__col"><div class="bar" style="height:' + Math.max(4, Math.round((n / gmax) * 126)) + 'px"></div><span class="chart__value">' + n + '</span></div>').join('') + '</div>' +
+    g.map((n) => '<div class="chart__col"><div class="bar" data-h="' + Math.max(4, Math.round((n / gmax) * 126)) + '"></div><span class="chart__value">' + n + '</span></div>').join('') + '</div>' +
     '<div class="chart__axis chart__axis--ends" aria-hidden="true"><span>' + MONTHS[parseYmd(firstShown).getMonth()] + '</span><span>' + MONTHS[parseYmd(dates[dates.length - 1]).getMonth()] + '</span></div></div>');
 
   // Before a seizure: the day of each seizure and the day before, against all other days
@@ -518,7 +516,7 @@ function viewPat() {
       if (b.n >= 1 && r.n >= 5 && b.y + r.y >= 1) rows.push({ name, pb: Math.round((b.y / b.n) * 100), pr: Math.round((r.y / r.n) * 100) });
     }
     rows.sort((x, y) => (y.pb - y.pr) - (x.pb - x.pr));
-    const line = (label, p, other) => '<div class="compare__row"><span>' + h(label) + '</span><div class="compare__track"><div class="compare__bar' + (other ? ' compare__bar--other' : '') + '" style="width:' + p + '%"></div></div><span class="compare__value">' + p + '%</span></div>';
+    const line = (label, p, other) => '<div class="compare__row"><span>' + h(label) + '</span><div class="compare__track"><div class="compare__bar' + (other ? ' compare__bar--other' : '') + '" data-w="' + p + '"></div></div><span class="compare__value">' + p + '%</span></div>';
     const nb = logged.filter((k) => win.has(k)).length;
     cmp = '<p class="reading">' + h(t('factorsRead', { b: nb, r: logged.length - nb })) + '</p>' + (rows.length
       ? rows.map((x) => '<div class="compare"><p class="compare__title">' + h(t('f_' + x.name)) + '</p>' + line(t('colBefore'), x.pb) + line(t('colOther'), x.pr, true) + '</div>').join('')
@@ -599,10 +597,17 @@ const applyTheme = () => { document.documentElement.dataset.theme = darkQuery &&
 applyTheme();
 if (darkQuery) { if (darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme); else if (darkQuery.addListener) darkQuery.addListener(applyTheme); }
 
+// Sizes that depend on the data are set here through the style object, never
+// as style attributes in the markup, so the site can forbid inline styles.
+function applySizes(root) {
+  root.querySelectorAll('[data-h]').forEach((el) => { el.style.height = +el.dataset.h + 'px'; });
+  root.querySelectorAll('[data-w]').forEach((el) => { el.style.width = +el.dataset.w + '%'; });
+}
 function render(top) {
   if (ui.mode === 'new') { elScreen.innerHTML = viewNew(); elTabs.hidden = true; elOver.innerHTML = ''; return; }
   const was = elOver.querySelector('.sheet__body'), keep = was ? was.scrollTop : 0;
   elScreen.innerHTML = VIEW[ui.tab]();
+  applySizes(elScreen);
   elTabs.innerHTML = [['day', 'tabDay', I.tabDay], ['hist', 'tabHist', I.tabHist], ['pat', 'tabPat', I.tabPat], ['set', 'tabSet', I.tabMed]].map(([id, k, ic]) =>
     '<button type="button" class="tab" data-act="tab" data-tab="' + id + '"' + (ui.tab === id ? ' aria-current="page"' : '') + '>' + icon(ic) + '<span>' + h(t(k)) + '</span></button>').join('');
   elOver.innerHTML = sheet();

@@ -18,6 +18,8 @@ diary.
   leaves the phone: the server stores one encrypted document per diary, under
   an id derived from the key, and cannot read it.
 - Creating a diary needs an invitation.
+- The app loads no third-party code and is served under a content security
+  policy that allows nothing but its own files.
 - The details, and the limits worth knowing, are in the
   [README](README.md#how-privacy-works).
 
