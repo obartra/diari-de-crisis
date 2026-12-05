@@ -36,9 +36,9 @@ with sync_playwright() as p:
 
     # 2. phone 1 fills in diary A; the server sees only ciphertext
     c1, p1 = phone(); p1.goto(BASE + "/#k=" + A); p1.wait_for_timeout(1200)
-    p1.tap(".tab >> text=Medicació"); p1.tap("text=Afegeix una presa"); p1.locator("[data-input='med-name']").last.fill("Keppra 500 mg"); p1.locator("[data-change='med-time']").last.fill("08:00")
+    p1.tap(".tab >> text=Medicació"); p1.tap("text=Afegeix un medicament"); p1.locator("[data-input='med-name']").last.fill("Keppra 500 mg, matí i nit")
     p1.tap("text=Desa el canvi de medicació")
-    ok("his copy has no key field, export, import or manual sync", all(p1.locator(x).count() == 0 for x in ("#key", "text=Envia les dades", "text=Copia l'enllaç", "input[type=file]", "text=Sincronitza")))
+    ok("his copy has no key field, export, import, manual sync or clock to set", all(p1.locator(x).count() == 0 for x in ("#key", "text=Envia les dades", "text=Copia l'enllaç", "input[type=file]", "text=Sincronitza", ".screen input[type=time]")))
     p1.tap(".tab >> text=Avui"); p1.tap("text=Dia normal")
     week = p1.locator(".week .day"); yesterday = time.strftime("%Y-%m-%d", time.localtime(time.time() - 86400))
     ok("the strip is the last seven days, yesterday next to today", week.count() == 7 and week.nth(6).get_attribute("data-d") == TODAY and week.nth(5).get_attribute("data-d") == yesterday and p1.locator(".week .day[disabled]").count() == 0)
@@ -49,8 +49,8 @@ with sync_playwright() as p:
     ok("one stored document, named by a derived id", len(d["docs"]) == 1 and re.fullmatch(r"[0-9a-f]{32}", doc["id"]) is not None and A.replace("-", "").lower() not in doc["id"])
     ok("stored bytes contain no readable diary text", not any(w in doc["latin1"] for w in ["Keppra", "f_dose", "seizures", "Sopar", "settings", A]))
     sA = get(A); one = list(sA["seizures"].values())
-    ok("diary A decrypts with its key", sA["settings"]["meds"][0]["name"] == "Keppra 500 mg" and len(one) == 1 and one[0].get("fall") is True and one[0].get("note") == "Sopar tard")
-    ok("saving medication logs one dated change", [c["text"] for c in sA["changes"].values()] == ["Keppra 500 mg (08:00)"] and list(sA["changes"].values())[0]["date"] == TODAY)
+    ok("diary A decrypts with its key", sA["settings"]["meds"][0]["name"] == "Keppra 500 mg, matí i nit" and len(one) == 1 and one[0].get("fall") is True and one[0].get("note") == "Sopar tard")
+    ok("saving medication logs one dated change", [c["text"] for c in sA["changes"].values()] == ["Keppra 500 mg, matí i nit"] and list(sA["changes"].values())[0]["date"] == TODAY)
     ok("Dia normal logs the day with nothing ticked", sA["days"][TODAY].get("ok") is True and not any(v is True for k, v in sA["days"][TODAY].items() if k.startswith("f_")))
     p1.tap("[data-act='sz-night']"); p1.wait_for_timeout(250); p1.tap(".sheet__foot >> text=Fet"); p1.wait_for_timeout(1500)
     night = [x for x in get(A)["seizures"].values() if x.get("how") == "told"]
@@ -61,7 +61,7 @@ with sync_playwright() as p:
     flag = lambda f: "[data-act='flag'][data-f='" + f + "']"; NORMAL = "[data-act='normal']"
     c2, p2 = phone(); p2.goto(BASE + "/#k=" + A); p2.wait_for_timeout(1500)
     p2.tap(".tab >> text=Medicació"); med2 = p2.input_value("[data-input='med-name']"); p2.tap(".tab >> text=Avui")
-    ok("phone 2 sees phone 1's entries", med2 == "Keppra 500 mg" and p2.locator(".entry").count() == 2 and pressed(p2, NORMAL))
+    ok("phone 2 sees phone 1's entries", med2 == "Keppra 500 mg, matí i nit" and p2.locator(".entry").count() == 2 and pressed(p2, NORMAL))
     p2.locator(flag("late")).tap(); p2.wait_for_timeout(1500); online(p1)
     ok("phone 1 receives phone 2's change", pressed(p1, flag("late")) and not pressed(p1, NORMAL))
 
