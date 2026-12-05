@@ -29,7 +29,7 @@ assert.equal(got.headers.get('cache-control'), 'no-store'); assert.equal(got.hea
 assert.equal(got.headers.get('access-control-allow-origin'), null, 'no other site may read the answer');
 
 const same = await call(store, 'GET', { 'x-diari-have': v1 });
-assert.equal(same.status, 304, 'unchanged is 304, which the app must treat as success'); assert.equal(same.headers.get('x-diari-etag'), v1);
+assert.equal(same.status, 204, 'unchanged is 204, with the version echoed'); assert.equal((await same.arrayBuffer()).byteLength, 0); assert.equal(same.headers.get('x-diari-etag'), v1);
 assert.equal((await call(store, 'GET', { 'x-diari-have': '"old"' })).status, 200, 'a stale version gets the document');
 
 const stale = await call(store, 'PUT', { 'x-diari-if-match': '"old"' }, bytes(64, 1));

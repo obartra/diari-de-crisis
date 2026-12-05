@@ -4,7 +4,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 // each diary is one document named by an id that the phone derives from the
 // key in its link. Encryption, decryption and merging all happen on the phone.
 //
-//   GET /api/d/:id   read the document (x-diari-have: <version> answers 304 when unchanged)
+//   GET /api/d/:id   read the document (x-diari-have: <version> answers 204 when unchanged)
 //   PUT /api/d/:id   with x-diari-if-match: <version>  replace, only if nobody wrote in between (412 otherwise)
 //                    without it                        create a new diary (needs x-diari-invite, fails if the id exists)
 //
@@ -60,7 +60,9 @@ export async function handle(req: Request, id: string, store: Store, invite: str
     if (have) {
       const meta = await store.getMetadata(key);
       if (meta === null) return reply(404);
-      if (meta.etag === have) return reply(304, { "x-diari-etag": have });
+      // 204, not 304: browsers and caches give 304 a meaning of their own, and
+      // this is not their kind of conditional request.
+      if (meta.etag === have) return reply(204, { "x-diari-etag": have });
     }
     const entry = await store.getWithMetadata(key, { type: "arrayBuffer" });
     if (entry === null) return reply(404);
