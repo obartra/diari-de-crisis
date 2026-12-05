@@ -118,7 +118,9 @@ with sync_playwright() as p:
     ok("keyless entries join the diary once the link is opened", get(A)["days"][TODAY].get("f_routine") is True and p7.evaluate("localStorage.getItem('diari.cache.v2.local')") is None and p7.evaluate("location.hash") == "#k=" + A)
     b.close()
 print("requests:", {k: dump()["log"].count(k) for k in ["GET 200", "GET 304", "PUT 201", "PUT 204", "PUT 412"]})
-print("ERRORS:", [e for e in errs if "ERR_INTERNET_DISCONNECTED" not in e and "WebKit encountered an internal error" not in e and "404" not in e and "403" not in e and "412" not in e]  # the first two are the step that goes offline on purpose or "none")
+# The first two messages are the step that goes offline on purpose; the status codes are refusals the tests ask for.
+EXPECTED = ("ERR_INTERNET_DISCONNECTED", "WebKit encountered an internal error", "404", "403", "412")
+print("ERRORS:", [e for e in errs if not any(x in e for x in EXPECTED)] or "none")
 print("RESULT:", sum(results), "of", len(results), "passed")
 SERVER.terminate()
 sys.exit(0 if all(results) else 1)
