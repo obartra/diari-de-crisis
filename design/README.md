@@ -71,24 +71,36 @@ Where the app departs from the boards:
 
 - **Vocabulary.** The boards say "crisi". The app says "absència", the word
   the family uses.
-- **The daily questions.** The boards ask how he slept and rate stress and
-  tiredness, and tick off each dose of medication. The app asks only for
-  checkable facts instead: bed time, wake time, how busy the day was, and
-  things that happened. Medication is not answered daily, so the Medicació
-  section is gone from Avui; in Ajustos it is "Medicació actual", saved as a
-  dated change.
+- **The daily questions.** The boards ask how he slept, rate stress and
+  tiredness, and tick off each dose of medication. The app has one list
+  instead: "Dia normal", or a tick on whatever happened (late to bed, a missed
+  dose, an argument). Nothing is rated or counted, so the bar that counts
+  missing answers is not used, and a day is either logged or not: there is no
+  half-filled compartment.
+- **The seizure sheet** is shorter than the board: when, awake or asleep, how
+  he knows, and two ticks for a fall or convulsions and for more than five
+  minutes. Type, duration and warning are gone.
+- **The week strip** shows the last seven days with today at the right, where
+  the board shows Monday to Sunday. Yesterday is always one tap away and no
+  future day is drawn, so the arrows next to the date are gone.
+- **Medicació, not Ajustos.** Medication is not answered daily, so its section
+  is gone from Avui. The fourth tab holds the current medication and nothing
+  to configure, so it is named "Medicació" and carries a pill drawn to the
+  same grid in place of the cog. A change is saved with its date.
+- **Historial has no add buttons.** A tap on a day opens it.
 - **Night-time reports.** A second button under the stamp logs a seizure
   someone else noticed during sleep. Such less certain entries are drawn
   dashed (imprint, day ring, legend), using the stamp colour and tokens.
 - **Date and time fields** open the phone's own pickers. The boards show typed
   fields.
-- **No language section** in Ajustos. The app is Catalan only.
+- **No language section.** The app is Catalan only.
 - **Medication changes can be tapped** to edit them, so those rows carry the
   same arrow as the seizure rows. On the board they are plain.
 - **Screens the boards do not draw** are built from the same components: the
   sheet for a medication change, the screen that creates a new diary, the
-  key, link, sync and import controls in Ajustos, the list of seizures before
-  and after each medication change, and the hint to add the app to the home
+  sync line and, behind a tap on it, the two controls for whoever looks after
+  the diary (send the data, copy the link), the list of seizures before and
+  after each medication change, and the hint to add the app to the home
   screen.
 - **Patterns.** The comparison uses the day of each seizure and the day before,
   and says so; the board's caption says 24 hours. Blocks keep the designed

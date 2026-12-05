@@ -35,8 +35,6 @@ iframe{display:none!important} /* the host's injected badge */
 /* Pieces the artboards do not cover, built from the same tokens */
 .banner--tap{width:100%}
 .status[data-state]:not([data-state="ok"]) .icon{display:none}
-.filebtn{position:relative;overflow:hidden}
-.filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0}
 .section>p+.field{margin-top:var(--sp-4)}
 
 /* A less certain reading (someone else reported it, or he is not sure): the
@@ -45,3 +43,5 @@ iframe{display:none!important} /* the host's injected badge */
 .imprint--doubt{border-style:dashed}
 .key--doubt{width:24px;height:24px;margin:0 1px;border:var(--bw-heavy) dashed var(--c-stamp);border-radius:var(--r-full);background:transparent}
 .under-stamp{margin:var(--sp-4) var(--gutter) 0}
+.cal .field__help{padding:0 13px}
+.status--tap{width:100%;min-height:var(--tap-comfort);padding:0;border:0;background:none;font:inherit;text-align:left}
