@@ -1,0 +1,22 @@
+# One grouped pull request a month per kind of dependency. Security fixes come
+# separately and straight away when Dependabot security updates are turned on.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: pip
+    directory: /test/e2e
+    schedule:
+      interval: monthly

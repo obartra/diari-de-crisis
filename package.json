@@ -11,11 +11,11 @@
   },
   "license": "MIT",
   "scripts": {
+    "check": "node scripts/check-secrets.mjs",
     "test": "node test/merge.test.mjs && node test/crypto.test.mjs",
     "test:e2e": "python3 test/e2e/run.py"
   },
   "dependencies": {
-    "@netlify/blobs": "^10.0.0",
-    "@netlify/functions": "^4.0.0"
+    "@netlify/blobs": "^10.0.0"
   }
 }

@@ -128,9 +128,16 @@ test/                   merge and crypto tests, and a two-phone end-to-end suite
 ## Run, test, deploy
 
 ```
+npm run check            # fails if a tracked file holds a diary key, link or invitation
 npm test                 # merge and crypto, Node 20+ only
 npm run test:e2e         # needs Python with Playwright; starts its own local server
 ```
+
+Every pull request runs all three (`.github/workflows/ci.yml`). The rules for
+`main` are kept in `.github/rulesets/protect-main.json`: changes arrive by pull
+request with both checks passing, history stays linear, and the branch cannot
+be force-pushed or deleted. The server function's only dependency is
+`@netlify/blobs`. To report a security problem, see [SECURITY.md](SECURITY.md).
 
 Deploy to Netlify with `public/` as the publish directory (already set in
 `netlify.toml`) and `DIARI_INVITE` defined for functions. Netlify Blobs needs no
