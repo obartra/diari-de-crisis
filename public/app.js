@@ -1,4 +1,5 @@
-import { emptyState, mergeState } from './merge.js';
+import { emptyState, mergeState, sanitize } from './merge.js';
+import { derive, importKey, seal, open, newSecret } from './crypto.js';
 
 // Netlify's injected badge reads these keys; the CSP blocks it as well.
 try { localStorage.setItem('nl-hud:public:v1', 'hidden'); localStorage.setItem('nl-hud:owner-private:v1', 'hidden'); } catch (e) {}
@@ -55,12 +56,19 @@ const S = {
   syncOk: 'Còpia de seguretat al dia.', syncPending: 'Desant la còpia…',
   syncOff: 'Sense connexió. Queda desat al telèfon i es pujarà després.',
   syncNoKey: 'Només es desa en aquest telèfon. Cal la clau familiar per tenir còpia.',
-  syncBadKey: 'La clau familiar no és correcta.',
+  syncBadKey: 'No hi ha cap diari amb aquesta clau. Revisa-la a Ajustos.',
+  syncError: "No s'ha pogut actualitzar la còpia. Es tornarà a provar.",
   keyT: 'Clau familiar', keySave: 'Desa la clau', keyBad: 'La clau té 16 lletres i números.', syncNow: 'Sincronitza ara',
   installT: 'Instal·la-la a l\'iPhone', installHint: 'Obre aquesta pàgina amb el Safari, toca Compartir i tria «Afegeix a la pantalla d\'inici».',
   installHintOther: 'Al menú del navegador, tria «Afegeix a la pantalla d\'inici» o «Instal·la l\'aplicació».',
   installBanner: 'Per tenir-la com una app: toca Compartir i «Afegeix a la pantalla d\'inici». Toca aquí per amagar aquest avís.',
   about: 'Aquest diari ajuda a trobar patrons. No substitueix el consell mèdic.',
+  privacy: "Les dades es desen xifrades. Només qui té l'enllaç del diari les pot llegir.",
+  copyDiaryLink: "Copia l'enllaç del diari", copied: 'Enllaç copiat.', copyFail: "No s'ha pogut copiar. Copia'l a mà.",
+  newT: 'Diari nou', newIntro: "Es crearà un diari buit i privat. Les dades es desen xifrades i només qui tingui l'enllaç les podrà llegir.",
+  newBtn: 'Crea el diari', newBusy: 'Creant el diari…', newDoneT: 'Diari creat',
+  newDone: "Aquest és l'enllaç personal del diari. Desa'l bé: qui el té pot llegir-lo i escriure-hi, i si es perd no hi ha manera de recuperar les dades.",
+  copyLink: "Copia l'enllaç", openDiary: 'Obre el diari', newBadInvite: 'Aquesta invitació no és vàlida.', newFail: "No s'ha pogut crear. Comprova la connexió i torna-ho a provar.",
 };
 function t(k, vars) {
   let s = S[k];
@@ -91,19 +99,58 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const relDay = (s) => { const n = today(); return s === n ? 'avui' : s === addDays(n, -1) ? 'ahir' : fmtLong(s); };
 
 /* ---------- Storage and state ---------- */
-const LS_STATE = 'diari.state.v1', LS_KEY = 'diari.key', LS_HINT = 'diari.installHint';
+// Everything kept on the phone is filed per diary: the cache name includes the
+// key, so opening another diary's link never mixes its entries with this one's.
+const LS_KEY = 'diari.key', LS_HINT = 'diari.installHint', LS_VAULT = 'diari.vault', LS_V1 = 'diari.state.v1';
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
 };
-let state = (() => {
-  try { const s = JSON.parse(store.get(LS_STATE)); if (s && s.v === 1) return mergeState(emptyState(), s); } catch (e) {}
-  return emptyState();
-})();
+const normKey = (k) => { k = (k || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return k.length === 16 ? k.match(/.{4}/g).join('-') : ''; };
+const cacheName = (k) => 'diari.cache.v2.' + (k || 'local');
+function loadCache(k) {
+  try {
+    const c = JSON.parse(store.get(cacheName(k)));
+    if (c && c.v === 2 && c.state) return { state: mergeState(emptyState(), c.state), etag: c.etag || '', dirty: !!c.dirty };
+  } catch (e) {}
+  return { state: emptyState(), etag: '', dirty: false };
+}
+
+const storedKey = normKey(store.get(LS_KEY));
+let secret = storedKey;
+{
+  // The link carries the key after #k=. It stays in the address so that
+  // "Add to Home Screen" on iPhone keeps it for the installed app. Browsers
+  // never send this part of the address to any server.
+  const m = /[#&]k=([^&]+)/.exec(location.hash);
+  const k = m ? normKey(decodeURIComponent(m[1])) : '';
+  if (k) { secret = k; store.set(LS_KEY, k); }
+}
+// state: the diary. etag: the server version already merged into it.
+// dirty: this phone has entries the server has not received yet.
+let { state, etag, dirty } = loadCache(secret);
 let rev = 0, memo = null;
-const saveLocal = () => store.set(LS_STATE, JSON.stringify(state));
+const saveLocal = () => store.set(cacheName(secret), JSON.stringify({ v: 2, etag, dirty, state }));
+
+// Entries made on this phone before it had a key, or by the first version of
+// the app (which had a single diary), are carried into the diary once.
+function adopt(name, pick) {
+  const raw = store.get(name);
+  if (!raw) return;
+  try {
+    const s = pick(JSON.parse(raw));
+    if (s) { const st = { changed: false }; state = mergeState(state, s, st); if (st.changed) dirty = true; }
+  } catch (e) {}
+  store.del(name);
+}
+const adoptKeyless = () => { if (secret) adopt(cacheName(''), (c) => (c && c.state) || null); };
+if (!storedKey || storedKey === secret) adopt(LS_V1, (s) => (s && s.v === 1 ? s : null));
+adoptKeyless();
+saveLocal();
+
 const setF = (rec, f, v) => { rec[f] = v; (rec._t || (rec._t = {}))[f] = Date.now(); };
-const commit = () => { rev++; memo = null; saveLocal(); scheduleSync(); };
+const commit = () => { rev++; dirty = true; memo = null; saveLocal(); scheduleSync(); };
 const newId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const meds = () => (Array.isArray(state.settings.meds) ? state.settings.meds : []);
 const dayRec = (date) => state.days[date] || (state.days[date] = { _t: {} });
@@ -138,52 +185,86 @@ function dayStatus(date) {
   return answered === 0 ? 0 : missing(date) === 0 ? 2 : 1;
 }
 
-/* ---------- Family key and sync ---------- */
-const normKey = (k) => { k = (k || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return k.length === 16 ? k.match(/.{4}/g).join('-') : ''; };
-let key = normKey(store.get(LS_KEY));
-{
-  // The link carries the key after #k=. It stays in the address so that
-  // "Add to Home Screen" on iPhone keeps it for the installed app.
-  const m = /[#&]k=([^&]+)/.exec(location.hash);
-  const k = m ? normKey(decodeURIComponent(m[1])) : '';
-  if (k) { key = k; store.set(LS_KEY, k); }
-}
-const sync = { state: key ? 'pending' : 'nokey', busy: false, timer: 0, retry: 0 };
-const SYNC_TEXT = { ok: 'syncOk', pending: 'syncPending', offline: 'syncOff', nokey: 'syncNoKey', badkey: 'syncBadKey' };
+/* ---------- Sync ---------- */
+// The server holds one encrypted document per diary and can read none of it.
+// A sync downloads the document if it changed, merges it here on the phone,
+// and uploads the result only when this phone has something new. Uploads are
+// compare-and-swap: if another phone wrote in between, the server refuses and
+// the loop downloads, merges and tries again.
+const sync = { state: secret ? 'pending' : 'nokey', busy: false, timer: 0, retry: 0 };
+const SYNC_TEXT = { ok: 'syncOk', pending: 'syncPending', offline: 'syncOff', nokey: 'syncNoKey', badkey: 'syncBadKey', error: 'syncError' };
 function setSync(s) { sync.state = s; paintSync(); }
 function paintSync() {
   const text = t(SYNC_TEXT[sync.state]);
   document.querySelectorAll('[data-sync]').forEach((el) => { el.textContent = text; });
   const b = document.querySelector('[data-sync-banner]');
-  if (b) { b.hidden = !['offline', 'nokey', 'badkey'].includes(sync.state); b.textContent = text; }
+  if (b) { b.hidden = !['offline', 'nokey', 'badkey', 'error'].includes(sync.state); b.textContent = text; }
 }
 function scheduleSync(ms) {
-  if (!key) return setSync('nokey');
+  if (!secret) return setSync('nokey');
   setSync('pending');
   clearTimeout(sync.timer);
   sync.timer = setTimeout(runSync, ms == null ? 700 : ms);
 }
+
+// Stretching the key takes a moment, so the result is remembered on the phone
+// (next to the key itself, which is already stored there).
+let vault = null;
+async function getVault() {
+  if (vault && vault.secret === secret) return vault;
+  let d = null;
+  try { d = JSON.parse(store.get(LS_VAULT)); } catch (e) {}
+  if (!d || d.secret !== secret || !d.id || !d.raw) {
+    d = Object.assign({ secret }, await derive(secret));
+    store.set(LS_VAULT, JSON.stringify(d));
+  }
+  return (vault = { secret: d.secret, id: d.id, key: await importKey(d.raw) });
+}
+
 async function runSync() {
-  if (!key) return setSync('nokey');
+  if (ui.mode === 'new') return;
+  if (!secret) return setSync('nokey');
   if (sync.busy) return;
   sync.busy = true;
   clearTimeout(sync.timer); clearTimeout(sync.retry);
-  const sentRev = rev;
+  const mine = secret;
   try {
-    const res = await fetch('/api/sync', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-diari-key': key },
-      body: JSON.stringify(state),
-    });
-    if (res.status === 401) { setSync('badkey'); return; }
-    if (!res.ok) throw new Error('http ' + res.status);
-    const remote = await res.json();
-    const stats = { changed: false };
-    state = mergeState(state, remote, stats);
-    if (stats.changed) { memo = null; saveLocal(); softRender(); }
-    if (rev !== sentRev) scheduleSync(300); else setSync('ok');
+    const v = await getVault(), url = '/api/d/' + v.id;
+    for (let round = 0; round < 4; round++) {
+      // 1. Download, unless the server still has the version already merged here.
+      const res = await fetch(url, { headers: etag ? { 'x-diari-have': etag } : {}, cache: 'no-store' });
+      if (mine !== secret) return;
+      if (res.status === 404) { setSync('badkey'); return; }
+      if (res.status === 200) {
+        const remote = sanitize(await open(v.key, v.id, await res.arrayBuffer()), Date.now());
+        if (mine !== secret) return;
+        const got = { changed: false }, give = { changed: false };
+        mergeState(remote, state, give);
+        state = mergeState(state, remote, got);
+        etag = res.headers.get('x-diari-etag') || ''; dirty = give.changed;
+        memo = null; saveLocal();
+        if (got.changed) softRender();
+      } else if (res.status !== 204) {
+        throw new Error('http ' + res.status);
+      }
+      if (!dirty) { setSync('ok'); return; }
+      // 2. Upload what this phone added.
+      const sentRev = rev;
+      const put = await fetch(url, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/octet-stream', 'x-diari-if-match': etag },
+        body: await seal(v.key, v.id, state),
+      });
+      if (mine !== secret) return;
+      if (put.status === 412) continue; // another phone got there first
+      if (!put.ok) throw new Error('http ' + put.status);
+      etag = put.headers.get('x-diari-etag') || ''; dirty = rev !== sentRev; saveLocal();
+      if (!dirty) { setSync('ok'); return; }
+      break; // more was typed while uploading
+    }
+    scheduleSync(700);
   } catch (e) {
-    setSync('offline');
+    setSync(e && e.name === 'TypeError' ? 'offline' : 'error'); // a failed fetch throws TypeError
     sync.retry = setTimeout(() => { if (document.visibilityState === 'visible') runSync(); }, 20000);
   } finally {
     sync.busy = false;
@@ -191,7 +272,12 @@ async function runSync() {
 }
 
 /* ---------- UI state ---------- */
-const ui = { tab: 'day', date: today(), lastToday: today(), sheet: null, sheetNew: false, confirmDel: false, cal: today().slice(0, 7), msg: '' };
+const ui = { mode: 'app', tab: 'day', date: today(), lastToday: today(), sheet: null, sheetNew: false, confirmDel: false, cal: today().slice(0, 7), msg: '', invite: '', created: '', busy: false };
+{
+  // An invitation link (#nou=CODE) opens the screen that creates a new diary.
+  const m = /[#&]nou=([^&]*)/.exec(location.hash);
+  if (m) { ui.mode = 'new'; ui.invite = decodeURIComponent(m[1]); }
+}
 let needRender = false;
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
@@ -484,8 +570,10 @@ function viewSet() {
     '<label class="btn wide file-btn">' + h(t('importBtn')) + '<input type="file" accept=".json,application/json" data-change="import"></label></div>' +
     '<p class="hint">' + h(t('shareHint')) + '</p></section>';
 
-  o += '<section class="block"><h2>' + h(t('keyT')) + '</h2><input type="text" id="key" aria-label="' + h(t('keyT')) + '" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" value="' + h(key) + '">' +
-    '<button type="button" class="btn wide" data-act="key-save">' + h(t('keySave')) + '</button></section>';
+  o += '<section class="block"><h2>' + h(t('keyT')) + '</h2><input type="text" id="key" aria-label="' + h(t('keyT')) + '" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" value="' + h(secret) + '">' +
+    '<div class="stack-btns"><button type="button" class="btn wide" data-act="key-save">' + h(t('keySave')) + '</button>' +
+    (secret ? '<button type="button" class="btn wide" data-act="copy-link">' + h(t('copyDiaryLink')) + '</button>' : '') + '</div>' +
+    '<p class="hint">' + h(t('privacy')) + '</p></section>';
 
   if (!standalone) o += '<section class="block"><h2>' + h(t('installT')) + '</h2><p>' + h(t(isIOS ? 'installHint' : 'installHintOther')) + '</p></section>';
   return o + '<section class="block"><p class="hint">' + h(t('about')) + '</p></section>';
@@ -494,7 +582,20 @@ function viewSet() {
 /* ---------- Render ---------- */
 const VIEW = { day: viewDay, hist: viewHist, pat: viewPat, set: viewSet };
 const app = document.getElementById('app');
+function viewNew() {
+  if (ui.created) {
+    return '<header class="top"><h1>' + h(t('newDoneT')) + '</h1></header><main><section class="block"><p>' + h(t('newDone')) + '</p>' +
+      '<input type="text" readonly aria-label="' + h(t('copyLink')) + '" value="' + h(ui.created) + '">' +
+      (ui.msg ? '<p class="saved">' + h(ui.msg) + '</p>' : '') +
+      '<div class="stack-btns"><button type="button" class="btn wide" data-act="copy-link">' + h(t('copyLink')) + '</button>' +
+      '<button type="button" class="btn primary wide" data-act="open-new">' + h(t('openDiary')) + '</button></div></section></main>';
+  }
+  return '<header class="top"><h1>' + h(t('newT')) + '</h1></header><main><section class="block"><p>' + h(t('newIntro')) + '</p>' +
+    (ui.msg ? '<p class="alert" role="alert">' + h(ui.msg) + '</p>' : '') +
+    '<button type="button" class="big" data-act="create"' + (ui.busy ? ' disabled' : '') + '>' + h(t(ui.busy ? 'newBusy' : 'newBtn')) + '</button></section></main>';
+}
 function render(top) {
+  if (ui.mode === 'new') { app.innerHTML = viewNew(); return; }
   const old = app.querySelector('.sheet'), keep = old ? old.scrollTop : 0, y = window.scrollY;
   app.innerHTML = header() + '<main>' + VIEW[ui.tab]() + '</main>' + tabbar() + sheet();
   const sh = app.querySelector('.sheet');
@@ -602,8 +703,38 @@ const ACT = {
   'key-save'() {
     const k = normKey(document.getElementById('key').value);
     if (!k) { ui.msg = t('keyBad'); render(); return; }
-    key = k; store.set(LS_KEY, k); ui.msg = ''; render(); scheduleSync(0);
+    if (k !== secret) {
+      // Another key is another diary: switch to its own cache on this phone.
+      secret = k; store.set(LS_KEY, k); vault = null;
+      ({ state, etag, dirty } = loadCache(secret));
+      adoptKeyless();
+      rev++; memo = null; saveLocal();
+      try { history.replaceState(null, '', '#k=' + k); } catch (e) {}
+    }
+    ui.msg = ''; render(); scheduleSync(0);
   },
+  'copy-link'() {
+    const link = ui.created || location.origin + '/#k=' + secret;
+    const say = (k) => { ui.msg = t(k); render(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(() => say('copied'), () => say('copyFail'));
+    else say('copyFail');
+  },
+  async create() {
+    if (ui.busy) return;
+    ui.busy = true; ui.msg = ''; render();
+    try {
+      const s = newSecret(), d = await derive(s), k = await importKey(d.raw);
+      const res = await fetch('/api/d/' + d.id, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/octet-stream', 'x-diari-invite': ui.invite },
+        body: await seal(k, d.id, emptyState()),
+      });
+      if (res.status === 201) ui.created = location.origin + '/#k=' + s;
+      else ui.msg = t(res.status === 403 ? 'newBadInvite' : 'newFail');
+    } catch (e) { ui.msg = t('newFail'); }
+    ui.busy = false; render();
+  },
+  'open-new'() { if (ui.created) { location.href = ui.created; location.reload(); } },
 };
 const INPUT = {
   'day-note'(el) { setF(dayRec(ui.date), 'note', el.value || null); commit(); },

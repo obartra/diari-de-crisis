@@ -1,4 +1,5 @@
-// Field-level last-write-wins merge, shared by the app and the sync function.
+// Field-level last-write-wins merge. Runs on the phone: the server only stores
+// encrypted bytes, so every device merges what it downloads with what it has.
 // Every record carries _t: { field: epoch ms of that field's last change }.
 // Only fields that have a timestamp exist; a deleted record is { deleted: true }.
 
@@ -48,8 +49,8 @@ function cleanMeds(v) {
   })).filter((m) => m.id);
 }
 
-// Server-side guard: keeps only well-formed records and caps timestamps so a
-// phone with a wrong clock cannot lock a field forever.
+// Applied to everything downloaded: keeps only well-formed records and caps
+// timestamps so a phone with a wrong clock cannot lock a field forever.
 export function sanitize(input, now) {
   const out = emptyState();
   if (!input || typeof input !== 'object') return out;
