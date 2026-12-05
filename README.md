@@ -3,9 +3,17 @@
 [Llegeix-ho en català: què fa i per a què serveix](README.ca.md)
 
 A seizure diary that installs on a phone like an app. One tap logs a seizure; a
-daily check-in (medication, sleep, stress, alcohol and a few more) takes a few
-taps and no typing. It keeps a history, draws the patterns, and exports CSV for
-the neurologist. The interface is in Catalan.
+daily check-in takes a few taps and no typing. It keeps a history, draws the
+patterns, and exports CSV for the neurologist.
+
+The interface is in Catalan and calls a seizure an *absència*, the word the
+family it was built for uses. The daily questions ask only for facts that can
+be checked (when he went to bed and got up, how busy the day was, drinks,
+coffees, things that happened), never for how he felt, because not everyone
+notices their own stress. Medication is not ticked off every day: the current
+medication lives in settings and each change is saved with its date. A seizure
+someone else noticed during sleep can be logged the next morning as a less
+certain entry.
 
 No framework and no build step: `public/` is the app, and one small Netlify
 function stores its data.

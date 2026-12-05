@@ -69,6 +69,17 @@ its tokens. The app icon is the one on the icon board.
 
 Where the app departs from the boards:
 
+- **Vocabulary.** The boards say "crisi". The app says "absència", the word
+  the family uses.
+- **The daily questions.** The boards ask how he slept and rate stress and
+  tiredness, and tick off each dose of medication. The app asks only for
+  checkable facts instead: bed time, wake time, how busy the day was, and
+  things that happened. Medication is not answered daily, so the Medicació
+  section is gone from Avui; in Ajustos it is "Medicació actual", saved as a
+  dated change.
+- **Night-time reports.** A second button under the stamp logs a seizure
+  someone else noticed during sleep. Such less certain entries are drawn
+  dashed (imprint, day ring, legend), using the stamp colour and tokens.
 - **Date and time fields** open the phone's own pickers. The boards show typed
   fields.
 - **No language section** in Ajustos. The app is Catalan only.
