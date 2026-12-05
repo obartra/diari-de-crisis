@@ -1,4 +1,19 @@
-# Diari de crisis
+<p align="center"><img src="public/icon-192.png" width="96" height="96" alt="The app icon: a violet notebook with a label"></p>
+
+<h1 align="center">Diari d'absències</h1>
+
+<p align="center">
+  A seizure diary for someone who does not want to learn an app.<br>
+  <a href="https://diari-crisis.netlify.app"><b>diari-crisis.netlify.app</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/avui.png" width="24%" alt="Today: the stamp that logs a seizure, and the daily list">
+  <img src="docs/absencia.png" width="24%" alt="The sheet of a seizure just logged, with the three things that can be added">
+  <img src="docs/historial.png" width="24%" alt="History: a calendar of logged days and days with a seizure">
+  <img src="docs/patrons.png" width="24%" alt="Patterns: the hours and weekdays seizures happen">
+</p>
+<p align="center"><sub>Screenshots with sample data. The look is called <a href="design/README.md">La llibreta</a>.</sub></p>
 
 [Llegeix-ho en català: què fa i per a què serveix](README.ca.md)
 
@@ -18,6 +33,11 @@ during sleep can be logged the next morning as a less certain entry.
 Nothing on his screens is there for anyone else. Sending the data and copying
 the diary link are for whoever looks after the diary, and show only after a
 tap on the sync line at the bottom of Medicació.
+
+Open [diari-crisis.netlify.app](https://diari-crisis.netlify.app) on a phone to try it. Without a diary
+link everything stays on that phone and nothing is uploaded; a diary link adds
+the encrypted copy described below. The repository keeps the app's first name,
+Diari de crisis.
 
 No framework and no build step: `public/` is the app, and one small Netlify
 function stores its data.
@@ -136,9 +156,10 @@ is not known, `st` (`awake`, `asleep` or `waking`), `how` (`self`, `told` or
 
 ## Licence
 
-The code is under the MIT licence (see `LICENSE`).
+The code is under the [MIT licence](LICENSE).
 
-The typefaces in `public/fonts/` are not: Atkinson Hyperlegible Next and Besley
-are distributed under the SIL Open Font License 1.1, and their licence texts
-sit next to the font files. Commits from before the redesign also contain
+The typefaces in `public/fonts/` have their own.
+[Atkinson Hyperlegible Next](public/fonts/LICENSE-atkinson-hyperlegible-next.txt)
+and [Besley](public/fonts/LICENSE-besley.txt) are both distributed under the
+SIL Open Font License 1.1. Commits from before the redesign also contain
 Source Sans 3 (Adobe), under the same licence.

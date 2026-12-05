@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Seizure diary: installable phone web app with end-to-end encrypted sync on Netlify",
+  "description": "Diari d'absències: a seizure diary that installs on a phone like an app, with end-to-end encrypted sync on Netlify",
+  "homepage": "https://diari-crisis.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/obartra/diari-de-crisis.git"
+  },
   "license": "MIT",
   "scripts": {
     "test": "node test/merge.test.mjs && node test/crypto.test.mjs",
