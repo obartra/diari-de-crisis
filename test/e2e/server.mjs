@@ -16,7 +16,7 @@ http.createServer(async (req, res) => {
     const id = m[1], cur = docs.get(id);
     if (req.method === 'GET') {
       if (!cur) return end(404);
-      if (req.headers['x-diari-have'] === cur.etag) { log.push('GET 204'); return end(204, { 'x-diari-etag': cur.etag }); }
+      if (req.headers['x-diari-have'] === cur.etag) { log.push('GET 304'); return end(304, { 'x-diari-etag': cur.etag }); } // same answer as netlify/functions/diary.mts
       log.push('GET 200'); return end(200, { 'content-type': 'application/octet-stream', 'x-diari-etag': cur.etag }, cur.bytes);
     }
     const body = await read(req), ifMatch = req.headers['x-diari-if-match'];

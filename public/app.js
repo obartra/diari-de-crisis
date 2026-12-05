@@ -246,7 +246,7 @@ async function runSync() {
         etag = res.headers.get('x-diari-etag') || ''; dirty = give.changed;
         memo = null; saveLocal();
         if (got.changed) softRender();
-      } else if (res.status !== 204) {
+      } else if (res.status !== 304 && res.status !== 204) { // 304: the server has nothing newer
         throw new Error('http ' + res.status);
       }
       if (!dirty) { setSync('ok'); return; }
