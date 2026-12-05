@@ -48,7 +48,7 @@ const S = {
   caveat: 'Són pistes per comentar amb el neuròleg, no proves.',
   chgEffect: 'Abans i després de cada canvi', chgAB: '{a} els 30 dies abans, {b} els 30 dies després.', chgWait: '{a} els 30 dies abans. Encara no han passat 30 dies des del canvi.',
   medsT: 'El que prenc ara', medsHelp: "Canvia-la aquí quan el neuròleg la canviï. El canvi queda apuntat a l'historial amb la data.",
-  medName: 'Nom i dosi de la presa', medTime: 'Hora de la presa', medHeadName: 'Nom i dosi', medHeadTime: 'Hora', addMed: 'Afegeix una presa', remove: 'Treu la presa de {name}',
+  medName: 'Medicament, dosi i quan es pren', medPh: 'Nom, dosi i quan es pren', addMed: 'Afegeix un medicament', remove: 'Treu {name}',
   medFrom: 'Des de quin dia', medFromHelp: "Quedarà apuntat a l'historial com a canvi de medicació.", medSave: 'Desa el canvi de medicació', medDiscard: 'Descarta el canvi',
   medSaved: 'Canvi de medicació desat.', medNone: 'Sense medicació',
   dataT: 'Per a la família', share: 'Envia les dades', shareHint: 'Dos fitxers per al neuròleg o la família.',
@@ -550,10 +550,11 @@ function editMeds(change) {
 function viewSet() {
   const ms = ui.medDraft || meds(), changed = medsChanged();
   const said = (own) => (ui.msg && (ui.msg === t('medSaved')) === own ? '<p class="status" role="status"><span>' + h(ui.msg) + '</span></p>' : '');
-  let p = ms.length ? '<div class="presa presa--head" aria-hidden="true"><span>' + h(t('medHeadName')) + '</span><span>' + h(t('medHeadTime')) + '</span><span></span></div>' : '';
+  // One line per medicine, written the way a family says it ("Keppra 500 mg,
+  // matí i nit"). There is no clock time to set.
+  let p = '';
   for (const m of ms) {
-    p += '<div class="presa"><input class="input" type="text" aria-label="' + h(t('medName')) + '" autocomplete="off" data-input="med-name" data-id="' + h(m.id) + '" value="' + h(m.name) + '">' +
-      '<input class="input input--figures" type="time" aria-label="' + h(t('medTime')) + '" data-change="med-time" data-id="' + h(m.id) + '" value="' + h(m.time) + '">' +
+    p += '<div class="presa presa--plain"><input class="input" type="text" aria-label="' + h(t('medName')) + '" placeholder="' + h(t('medPh')) + '" autocomplete="off" data-input="med-name" data-id="' + h(m.id) + '" value="' + h(m.name) + '">' +
       '<button type="button" class="iconbtn iconbtn--destructive" data-act="med-del" data-id="' + h(m.id) + '" aria-label="' + h(t('remove', { name: m.name || t('medUnnamed') })) + '">' + icon(I.trash) + '</button></div>';
   }
   p += '<div class="field">' + btn('med-add', t('addMed'), I.plus) + '</div>' +
@@ -719,7 +720,7 @@ const ACT = {
     setF(state.settings, 'meds', list);
     const c = (state.changes[newId('c')] = { _t: {} });
     setF(c, 'date', el && el.value && el.value <= today() ? el.value : today());
-    setF(c, 'text', list.length ? list.map((m) => m.name + (m.time ? ' (' + m.time + ')' : '')).join(', ') : t('medNone'));
+    setF(c, 'text', list.length ? list.map((m) => m.name + (m.time ? ' (' + m.time + ')' : '')).join('; ') : t('medNone'));
     commit(); ui.medDraft = null; ui.msg = t('medSaved'); render();
   },
   'med-discard'() { ui.medDraft = null; render(); },
@@ -755,7 +756,6 @@ const INPUT = {
 const CHANGE = {
   'sz-date'(el) { const s = curSz(); if (!s || !el.value) return; setF(s, 'ts', (el.value > today() ? today() : el.value) + s.ts.slice(10, 16)); commit(); afterWhen(s); },
   'sz-time'(el) { const s = curSz(); if (!s || !el.value) return; setF(s, 'ts', s.ts.slice(0, 11) + el.value.slice(0, 5)); setF(s, 'tk', true); commit(); afterWhen(s); },
-  'med-time'(el) { editMeds((list) => { const m = list.find((x) => x.id === el.dataset.id); if (m) m.time = el.value; }); },
 };
 // Native date and time pickers stay open while the value changes, so only the
 // confirmation line is refreshed until the field loses focus.

@@ -44,4 +44,5 @@ iframe{display:none!important} /* the host's injected badge */
 .key--doubt{width:24px;height:24px;margin:0 1px;border:var(--bw-heavy) dashed var(--c-stamp);border-radius:var(--r-full);background:transparent}
 .under-stamp{margin:var(--sp-4) var(--gutter) 0}
 .cal .field__help{padding:0 13px}
+.presa--plain{grid-template-columns:minmax(0,1fr) var(--tap)}
 .status--tap{width:100%;min-height:var(--tap-comfort);padding:0;border:0;background:none;font:inherit;text-align:left}

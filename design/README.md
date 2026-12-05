@@ -86,7 +86,9 @@ Where the app departs from the boards:
 - **Medicació, not Ajustos.** Medication is not answered daily, so its section
   is gone from Avui. The fourth tab holds the current medication and nothing
   to configure, so it is named "Medicació" and carries a pill drawn to the
-  same grid in place of the cog. A change is saved with its date.
+  same grid in place of the cog. A change is saved with its date. Each
+  medicine is one line of text ("Keppra 500 mg, matí i nit"), without the
+  board's separate time field.
 - **Historial has no add buttons.** A tap on a day opens it.
 - **Night-time reports.** A second button under the stamp logs a seizure
   someone else noticed during sleep. Such less certain entries are drawn
