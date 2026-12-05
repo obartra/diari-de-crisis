@@ -96,6 +96,21 @@ Limits worth knowing:
 - The phone itself stores the diary and the key unencrypted in the browser's
   storage, protected by the phone's own lock.
 
+What keeps the surface small:
+
+- **No third-party code in the app.** No framework, no CDN, no analytics; the
+  fonts are served from the site. The server has one dependency, Netlify's own
+  storage library, pinned to an exact version.
+- **A strict content security policy.** Nothing loads unless it is listed, and
+  everything listed is this site only: no inline script or style, no `eval`, no
+  frames in either direction.
+- **The API answers only this site's own pages.** A request sent by another
+  site's page is refused, and no cross-origin reading is allowed.
+- **The usual headers**: HSTS, `nosniff`, no referrer, cross-origin isolation of
+  the window and of every resource, and device features switched off.
+- **The repository cannot leak a diary.** Every pull request is checked for
+  anything shaped like a key, a link or an invitation.
+
 ## Creating diaries
 
 New diaries need an invite code, set as the `DIARI_INVITE` environment variable
@@ -118,8 +133,10 @@ public/
   merge.js              field-level merge, shared with the scripts
   crypto.js             key stretching, AES-GCM seal and open
   sw.js                 offline cache for the app shell
+netlify/lib/
+  diary.mts             the whole server: GET and PUT /api/d/:id, compare-and-swap, rolling backups
 netlify/functions/
-  diary.mts             GET and PUT /api/d/:id, compare-and-swap, rolling backups
+  diary.mts             hands that code Netlify's blob store and the invitation
 scripts/diari.mjs       create, read and merge into diaries from a terminal
 design/                 the reference designs: artboards as delivered, and each one rendered to an image
 test/                   merge and crypto tests, and a two-phone end-to-end suite
@@ -129,15 +146,20 @@ test/                   merge and crypto tests, and a two-phone end-to-end suite
 
 ```
 npm run check            # fails if a tracked file holds a diary key, link or invitation
-npm test                 # merge and crypto, Node 20+ only
-npm run test:e2e         # needs Python with Playwright; starts its own local server
+npm test                 # merge, encryption and every answer the server gives; Node 22.18+ only
+npm run test:e2e         # two phones, two diaries; needs Python with Playwright
+BROWSER=webkit npm run test:e2e   # the same on the engine of Safari on iPhone
 ```
 
 Every pull request runs all three (`.github/workflows/ci.yml`). The rules for
 `main` are kept in `.github/rulesets/protect-main.json`: changes arrive by pull
 request with both checks passing, history stays linear, and the branch cannot
-be force-pushed or deleted. The server function's only dependency is
-`@netlify/blobs`. To report a security problem, see [SECURITY.md](SECURITY.md).
+be force-pushed or deleted. To report a security problem, see
+[SECURITY.md](SECURITY.md).
+
+The end-to-end suite starts a local server that serves `public/` with the
+headers from `netlify.toml` and answers the API with the real server code over
+a store kept in memory, so what is tested is what is deployed.
 
 Deploy to Netlify with `public/` as the publish directory (already set in
 `netlify.toml`) and `DIARI_INVITE` defined for functions. Netlify Blobs needs no

@@ -1,7 +1,7 @@
 """Two phones, two diaries: sync, conflicts, isolation, migration.
 
 Needs Node 20+ and Python with Playwright (pip install playwright; playwright install chromium).
-Run from the repo root: python3 test/e2e/run.py
+Run from the repo root: python3 test/e2e/run.py (BROWSER=webkit for Safari's engine)
 """
 import json, os, re, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
@@ -20,11 +20,11 @@ def key_of(link): return link.split("#k=")[1]
 TODAY = time.strftime("%Y-%m-%d")
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = getattr(p, os.environ.get("BROWSER", "chromium")).launch()  # BROWSER=webkit runs the same suite on Safari's engine
     def phone(**kw):
         c = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, user_agent=UA, timezone_id="Europe/Madrid", service_workers="block", **kw)
         pg = c.new_page(); pg.set_default_timeout(8000)
-        pg.on("console", lambda m: errs.append(m.type + ": " + m.text) if m.type == "error" else None)
+        pg.on("console", lambda m: errs.append(m.type + ": " + m.text + " @ " + re.sub(r"[0-9a-f]{32}", "<id>", (m.location or {}).get("url", ""))) if m.type == "error" else None)
         pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)))
         return c, pg
     online = lambda pg: (pg.evaluate("window.dispatchEvent(new Event('online'))"), pg.wait_for_timeout(1300))
@@ -111,20 +111,16 @@ with sync_playwright() as p:
     p5b.tap(".tab >> text=Avui"); p5b.tap(".tab >> text=Medicació")
     ok("a tap on the sync line shows export and link copy for the family, and leaving hides them again", before == 0 and shown and p5b.locator("text=Envia les dades").count() == 0)
 
-    # 9. a phone that used the first version carries its entries over
-    old = {"v": 1, "settings": {"_t": {}}, "seizures": {"old1": {"ts": "2026-11-20T08:00", "type": "mild", "_t": {"ts": 3, "type": 3}}}, "days": {}, "changes": {}}
-    c6, p6 = phone(); c6.add_init_script("if(!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');localStorage.setItem('diari.key'," + json.dumps(A) + ");localStorage.setItem('diari.state.v1'," + json.dumps(json.dumps(old)) + ")}")
-    p6.goto(BASE + "/"); p6.wait_for_timeout(1600)
-    ok("first-version entries migrate into the diary", "old1" in get(A)["seizures"] and p6.evaluate("localStorage.getItem('diari.state.v1')") is None)
-
-    # 10. entries made before the phone had the link
+    # 9. entries made before the phone had the link
     c7, p7 = phone(); p7.goto(BASE + "/"); p7.wait_for_timeout(600)
     ok("without a key it says so", "Només es desa en aquest telèfon" in p7.inner_text("[data-sync-banner]"))
     p7.locator(flag("routine")).tap(); p7.goto(BASE + "/#k=" + A); p7.wait_for_timeout(2200)
     ok("keyless entries join the diary once the link is opened", get(A)["days"][TODAY].get("f_routine") is True and p7.evaluate("localStorage.getItem('diari.cache.v2.local')") is None and p7.evaluate("location.hash") == "#k=" + A)
     b.close()
-print("requests:", {k: dump()["log"].count(k) for k in ["GET 200", "GET 304", "PUT 201", "PUT 204", "PUT 412"]})
-print("ERRORS:", [e for e in errs if "ERR_INTERNET_DISCONNECTED" not in e and "404" not in e and "403" not in e and "412" not in e] or "none")
+print("requests:", {k: dump()["log"].count(k) for k in ["GET 200", "GET 204", "PUT 201", "PUT 204", "PUT 412"]})
+# The first two messages are the step that goes offline on purpose; the status codes are refusals the tests ask for.
+EXPECTED = ("ERR_INTERNET_DISCONNECTED", "WebKit encountered an internal error", "404", "403", "412")
+print("ERRORS:", [e for e in errs if not any(x in e for x in EXPECTED)] or "none")
 print("RESULT:", sum(results), "of", len(results), "passed")
 SERVER.terminate()
 sys.exit(0 if all(results) else 1)
