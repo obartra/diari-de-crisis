@@ -123,7 +123,7 @@ with sync_playwright() as p:
     p7.locator(flag("routine")).tap(); p7.goto(BASE + "/#k=" + A); p7.wait_for_timeout(2200)
     ok("keyless entries join the diary once the link is opened", get(A)["days"][TODAY].get("f_routine") is True and p7.evaluate("localStorage.getItem('diari.cache.v2.local')") is None and p7.evaluate("location.hash") == "#k=" + A)
     b.close()
-print("requests:", {k: dump()["log"].count(k) for k in ["GET 200", "GET 204", "PUT 201", "PUT 204", "PUT 412"]})
+print("requests:", {k: dump()["log"].count(k) for k in ["GET 200", "GET 304", "PUT 201", "PUT 204", "PUT 412"]})
 print("ERRORS:", [e for e in errs if "ERR_INTERNET_DISCONNECTED" not in e and "404" not in e and "403" not in e and "412" not in e] or "none")
 print("RESULT:", sum(results), "of", len(results), "passed")
 SERVER.terminate()
