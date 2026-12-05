@@ -38,3 +38,10 @@ iframe{display:none!important} /* the host's injected badge */
 .filebtn{position:relative;overflow:hidden}
 .filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0}
 .section>p+.field{margin-top:var(--sp-4)}
+
+/* A less certain reading (someone else reported it, or he is not sure): the
+   same stamp colour, drawn dashed wherever a seizure is drawn. */
+.day.has-doubt .day__num{border-style:dashed}
+.imprint--doubt{border-style:dashed}
+.key--doubt{width:24px;height:24px;margin:0 1px;border:var(--bw-heavy) dashed var(--c-stamp);border-radius:var(--r-full);background:transparent}
+.under-stamp{margin:var(--sp-4) var(--gutter) 0}

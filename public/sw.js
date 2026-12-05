@@ -1,6 +1,6 @@
 // App shell cache: the app opens instantly and works with no signal.
 // Files are served from the cache and refreshed in the background.
-const CACHE = 'diari-v5';
+const CACHE = 'diari-v6';
 const ASSETS = [
   './', 'llibreta.css', 'app.css', 'app.js', 'merge.js', 'crypto.js',
   'manifest.webmanifest', 'manifest-full.webmanifest',
