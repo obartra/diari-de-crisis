@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Seizure diary: installable phone web app with end-to-end encrypted sync on Netlify",
+  "license": "MIT",
   "scripts": {
     "test": "node test/merge.test.mjs && node test/crypto.test.mjs",
     "test:e2e": "python3 test/e2e/run.py"

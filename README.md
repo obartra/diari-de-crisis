@@ -111,3 +111,12 @@ node scripts/diari.mjs merge --key XXXX-XXXX-XXXX-XXXX entries.json
 ```
 
 The same file can be loaded on the phone under Ajustos, "Importa un fitxer".
+
+## Licence
+
+The code is under the MIT licence (see `LICENSE`).
+
+The typefaces in `public/fonts/` are not: Atkinson Hyperlegible Next and Besley
+are distributed under the SIL Open Font License 1.1, and their licence texts
+sit next to the font files. Commits from before the redesign also contain
+Source Sans 3 (Adobe), under the same licence.
