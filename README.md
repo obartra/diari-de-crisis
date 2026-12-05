@@ -1,5 +1,7 @@
 # Diari de crisis
 
+[Llegeix-ho en català: què fa i per a què serveix](README.ca.md)
+
 A seizure diary that installs on a phone like an app. One tap logs a seizure; a
 daily check-in (medication, sleep, stress, alcohol and a few more) takes a few
 taps and no typing. It keeps a history, draws the patterns, and exports CSV for
