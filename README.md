@@ -163,10 +163,15 @@ The end-to-end suite starts a local server that serves `public/` with the
 headers from `netlify.toml` and answers the API with the real server code over
 a store kept in memory, so what is tested is what is deployed.
 
-Deploy to Netlify with `public/` as the publish directory (already set in
-`netlify.toml`) and `DIARI_INVITE` defined for functions. Netlify Blobs needs no
-setup. The function keeps a backup of each diary before the first write of a
-day: a rolling week plus the first version of every month, all still encrypted.
+Production is published by Netlify from `main`, and from nowhere else: the
+site is linked to this repository, so each merge that passed the checks is
+built and published. Deploy previews and branch deploys are switched off in
+Netlify, because a preview would run a pull request's code next to the stored
+diaries; `netlify.toml` also makes any such build fail. To run your own copy,
+link a Netlify site to a fork and define `DIARI_INVITE` for functions. Netlify
+Blobs needs no setup. The function keeps a backup of each diary before the
+first write of a day: a rolling week plus the first version of every month,
+all still encrypted.
 
 ## Importing existing records
 

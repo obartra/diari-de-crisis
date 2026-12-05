@@ -2,6 +2,18 @@
   publish = "public"
   command = "echo 'static site, nothing to build'"
 
+[build.environment]
+  NODE_VERSION = "22"
+
+# Only main is ever published. Deploy previews and branch deploys are switched
+# off in Netlify's settings, because they would run a pull request's code with
+# access to the stored diaries. If one is ever started anyway, it fails here.
+[context.deploy-preview]
+  command = "echo 'Deploy previews are disabled for this site.' && exit 1"
+
+[context.branch-deploy]
+  command = "echo 'Branch deploys are disabled for this site.' && exit 1"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
